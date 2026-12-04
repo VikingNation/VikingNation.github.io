@@ -15,7 +15,7 @@ image:
 
 ## The rumor
 
-Several statewide nets have net control and opeators who are reporting that apps like QSO One, DroidStar, and VoxDMR are not allowed on BrandMeister USA statewide talkgroups, and that you need an MMDVM hotspot instead. I read BrandMeister's own pages on December 3, 2026 to see what they actually say.
+Several statewide nets have net control and operators who are reporting that apps like QSO One, DroidStar, and VoxDMR are not allowed on BrandMeister USA statewide talkgroups, and that you need an MMDVM hotspot instead. I read BrandMeister's own pages on December 3, 2026 to see what they actually say.
 
 ## What BrandMeister actually says
 
@@ -27,6 +27,14 @@ Several statewide nets have net control and opeators who are reporting that apps
 | [BrandMeister USA wiki](https://wiki.brandmeister.network/index.php/United_States_of_America){:target="_blank" rel="noopener noreferrer"} | "Statewide Talkgroup usage should use true dmr only." No cross-links or bridging on statewide TGs, TACs 310-312, or 3100. | **No.** QSO One, DroidStar, VoxDMR, BlueDV, and DudeStar are not mentioned. No radio or hotspot is required. |
 | [Operating Etiquette](https://help.brandmeister.network/operating/operating-etiquette/){:target="_blank" rel="noopener noreferrer"} | "BrandMeister is a worldwide platform allowing Repeaters, Hotspots **and other applications** to centrally connect..." | **No.** Applications are named as welcome. |
 
+In short, the USA statewide rules:
+
+- **Do** say statewide talkgroups are DMR only.
+- **Do** restrict cross-mode bridging.
+- **Do** prohibit devices that are not DMR based.
+- **Do not** require a physical DMR radio.
+- **Do not** prohibit software DMR terminals.
+
 ## Where the rumor came from
 
 Around 2020, DroidStar connected to BrandMeister by **pretending to be a Pi-Star hotspot** over the Homebrew/MMDVM protocol. BrandMeister blocked that, because that login is reserved for real RF hardware. That is how "BrandMeister bans apps" got started.
@@ -36,11 +44,13 @@ The ban was on **impersonating hardware**, not on software. Modern clients use O
 - DroidStar (VU3LVO iOS build, ODTP since v0.45.04)
 - Ham Voicing
 - DVSwitch (STFU mode)
-- QSO One (per W9JAM, it shows as ODTP on the BrandMeister dashboard)
+- QSO One
+
+QSO One uses the **Open DMR Terminal (ODT) protocol**, not the RoIP-style connection that other apps used and that caused problems. You can see this on BrandMeister's own dashboard, which labels the connection **"Open DMR Terminal."**
 
 ## Is an app "true DMR"?
 
-Yes. An ODTP app sends DMR voice straight to BrandMeister using your own DMR ID. It is not a bridge from another mode like YSF, D-STAR, AllStar, Zello, or Discord. The statewide rule is about stopping **cross-mode bridges**.
+Yes. An ODTP app sends DMR voice straight to BrandMeister using your own DMR ID. It is not a bridge from another mode like YSF, D-STAR, AllStar, Zello, or Discord. The statewide rule is about stopping **cross-mode bridges**, and using a software DMR terminal is not the same thing as cross-mode bridging.
 
 ## Bottom line
 
@@ -54,6 +64,6 @@ Yes. An ODTP app sends DMR voice straight to BrandMeister using your own DMR ID.
 ## Caveats
 
 - The protocol wiki pages are older (2022/2023), and the ODTP page is marked DRAFT.
-- QSO One's website does not name the protocol it uses. The ODTP claim comes from W9JAM and matches its DMR ID and password setup.
+- QSO One's website does not name the protocol it uses. The ODT label comes from the BrandMeister dashboard (as reported by W9JAM) and matches QSO One's DMR ID and password setup.
 - BrandMeister admins and net control operators may suggest that you must use a radio, but there is not a BrandMeister-wide ban as some may suggest.
 
