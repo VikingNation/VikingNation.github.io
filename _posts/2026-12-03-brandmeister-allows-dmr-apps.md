@@ -15,7 +15,7 @@ image:
 
 ## The rumor
 
-Several statewide nets have net control and operators who are reporting that apps like QSO One, DroidStar, and VoxDMR are not allowed on BrandMeister USA statewide talkgroups, and that you need an MMDVM hotspot instead. I read BrandMeister's own pages on December 3, 2026 to see what they actually say.
+Several statewide nets have net control and operators who are reporting that apps like QSO One, DroidStar, and VoxDMR are not allowed on BrandMeister USA statewide talkgroups, and that you need an MMDVM hotspot instead. Jeremiah, **W9JAM**, posted a [rebuttal on Facebook](https://www.facebook.com/share/p/1CYAVKWCdt/){:target="_blank" rel="noopener noreferrer"} that prompted this post. I read BrandMeister's own pages on December 3, 2026 to see what they actually say.
 
 ## What BrandMeister actually says
 
@@ -66,4 +66,13 @@ Yes. An ODTP app sends DMR voice straight to BrandMeister using your own DMR ID.
 - The protocol wiki pages are older (2022/2023), and the ODTP page is marked DRAFT.
 - QSO One's website does not name the protocol it uses. The ODT label comes from the BrandMeister dashboard (as reported by W9JAM) and matches QSO One's DMR ID and password setup.
 - BrandMeister admins and net control operators may suggest that you must use a radio, but there is not a BrandMeister-wide ban as some may suggest.
+
+## References
+
+- Jeremiah, W9JAM: [Facebook post on QSO One and BrandMeister statewide talkgroups](https://www.facebook.com/share/p/1CYAVKWCdt/){:target="_blank" rel="noopener noreferrer"}
+- BrandMeister wiki: [Homebrew repeater protocol](https://wiki.brandmeister.network/index.php/Homebrew_repeater_protocol){:target="_blank" rel="noopener noreferrer"}
+- BrandMeister wiki: [Open DMR Terminal Protocol](https://wiki.brandmeister.network/index.php/Open_DMR_Terminal_Protocol){:target="_blank" rel="noopener noreferrer"}
+- BrandMeister USA: [Statewide talkgroups](https://help.brandmeister.us/operating/statewide-talk-groups){:target="_blank" rel="noopener noreferrer"}
+- BrandMeister wiki: [United States of America](https://wiki.brandmeister.network/index.php/United_States_of_America){:target="_blank" rel="noopener noreferrer"}
+- BrandMeister: [Operating Etiquette](https://help.brandmeister.network/operating/operating-etiquette/){:target="_blank" rel="noopener noreferrer"}
 
