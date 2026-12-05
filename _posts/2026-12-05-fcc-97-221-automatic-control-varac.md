@@ -5,6 +5,9 @@ date: 2026-12-05
 categories: [hamradio, varac]
 tags: [varac, winlink, vara, fcc, part97, automatic-control, emcomm]
 description: "WINLINK RMS and VarAC have a robust set of gateway stations. Let's look at what FCC Part 97.221 says about automatically controlled digital stations and the frequencies Winlink RMS and VarAC gateways use. We will also talk about best practices while operating in a shared space."
+image:
+  path: /images/2026/fcc-97-221-automatic-control-varac/fcc-97-221-automatic-control-varac.png
+  alt: "FCC 97.221: Understanding Automatic Control, and where gateways operate. Winlink RMS and VarAC logos above a table of the FCC 97.221(b) HF frequency segments from 80 m to 10 m."
 ---
 
 **BLUF:** WINLINK RMS and VarAC gateways provide email service to ham radio operators. FCC Part 97.221 lists a small set of HF segments where an unattended digital station may transmit freely. Outside those segments, an automatically controlled station may still transmit, but only when it is answering an operator-controlled station and its signal is **500 Hz wide or less**. VarAC gateways run VARA HF at 500 Hz, so they qualify for that second rule. In 83 weeks of VarAC Wednesday data, **215 of the 290 US gateways (74%)** handled at least one check-in **outside** the Part 97.221(b) segments, almost all of it on 40 m.
