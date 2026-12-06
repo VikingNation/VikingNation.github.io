@@ -16,6 +16,11 @@ board:
   host: "VARA-style"
   status: "Shipping"
 talks_vara: false
+created: "2023-06-22"
+created_source: "First GitHub release: 0.1 (pre-release), Rhizomatica/mercury, 2023-06-22. Repo created 2022-12-07."
+source:
+  - name: "Rhizomatica/mercury"
+    url: "https://github.com/Rhizomatica/mercury"
 logo:
   path: "/images/2026/ham-modem-big-board/mercury-logo.png"
   alt: "Mercury modem logo"

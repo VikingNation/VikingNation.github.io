@@ -27,10 +27,11 @@ layout: default
 
     <table>
       <thead>
-        <tr><th>Band</th><th>Licence</th><th>Status</th><th>Platform</th></tr>
+        <tr><th>Created</th><th>Band</th><th>Licence</th><th>Status</th><th>Platform</th></tr>
       </thead>
       <tbody>
         <tr>
+          <td>{% if page.created and page.created != "" %}{{ page.created }}{% if page.created_from_source %}**{% endif %}{% if page.created_from_domain %}***{% endif %}{% else %}—{% endif %}</td>
           <td>{{ page.card.band }}</td>
           <td>{{ page.card.licence }}</td>
           <td>{{ page.card.status }}</td>
@@ -38,6 +39,12 @@ layout: default
         </tr>
       </tbody>
     </table>
+
+    {% if page.created_from_source %}
+      <p class="text-muted small">** Created date taken from the file dates in the project's source code.</p>
+    {% elsif page.created_from_domain %}
+      <p class="text-muted small">*** Created date is the date the project's website domain was registered. The project publishes no release history, so this is the earliest public date available.</p>
+    {% endif %}
 
     {{ content }}
 
@@ -50,6 +57,19 @@ layout: default
         {%- endfor %}
       </p>
     {% endif %}
+
+    <p>
+      <strong>Source code:</strong>
+      {% if page.source and page.source.size > 0 -%}
+        {% for link in page.source -%}
+          <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.name }}</a>
+          {%- unless forloop.last %} · {% endunless %}
+        {%- endfor %}
+        {%- if page.source_note %}<br><span class="text-muted">{{ page.source_note }}</span>{% endif %}
+      {%- else -%}
+        {{ page.source_note | default: 'Not published.' }}
+      {%- endif %}
+    </p>
 
     <p>
       <strong>Last updated:</strong>

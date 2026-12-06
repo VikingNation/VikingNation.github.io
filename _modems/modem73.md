@@ -16,6 +16,11 @@ board:
   host: "KISS"
   status: "Shipping · v2.4.2"
 talks_vara: false
+created: "2026-05-06"
+created_source: "First GitHub release: v1.0.0-dev, RFnexus/modem73, 2026-05-06. Repo created 2026-01-03."
+source:
+  - name: "RFnexus/modem73"
+    url: "https://github.com/RFnexus/modem73"
 logo:
   path: "/images/2026/ham-modem-big-board/modem73-logo.png"
   alt: "MODEM73 logo"

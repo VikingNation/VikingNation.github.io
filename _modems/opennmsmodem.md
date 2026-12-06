@@ -16,6 +16,14 @@ board:
   host: "8300/8301 + KISS"
   status: "Bench-tested"
 talks_vara: true
+created: "2026-11-30"
+created_source: "No GitHub releases. Earliest commit: hb9tob/opennmsmodem, 2026-11-30 (already version 0.1.5). The No More Secrets VARA specification was published 2026-11-21."
+source:
+  - name: "hb9tob/opennmsmodem"
+    url: "https://github.com/hb9tob/opennmsmodem"
+  - name: "hiperiondev/opennmsmodem"
+    url: "https://github.com/hiperiondev/opennmsmodem"
+source_note: "Neither repository says it is the official home of the project; both hold the same 0.1.5 code."
 tag: "opennmsmodem"
 links: []
 last_updated: 2026-12-05

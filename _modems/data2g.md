@@ -16,6 +16,11 @@ board:
   host: "VARA-style + KISS"
   status: "Beta"
 talks_vara: false
+created: "2026-10-23"
+created_source: "First GitHub release: v0.1.0, arodland/Data2G, 2026-10-23. Repo created 2026-09-26."
+source:
+  - name: "arodland/Data2G"
+    url: "https://github.com/arodland/Data2G"
 logo:
   path: "/images/2026/ham-modem-big-board/data2g-logo.png"
   alt: "Data2G modem logo"

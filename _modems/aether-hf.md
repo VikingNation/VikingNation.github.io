@@ -16,6 +16,11 @@ board:
   host: "VARA-style"
   status: "Beta · On air"
 talks_vara: false
+created: "2026-09-14"
+created_source: "First GitHub release: channel-beta / v0.2.0-beta.2 (pre-releases), KK4ODA/aether-hf, 2026-09-14. Repo created 2026-04-07."
+source:
+  - name: "KK4ODA/aether-hf"
+    url: "https://github.com/KK4ODA/aether-hf"
 logo:
   path: "/images/2026/ham-modem-big-board/aether-logo.png"
   alt: "Aether HF modem logo"

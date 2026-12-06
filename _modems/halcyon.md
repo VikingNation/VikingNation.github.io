@@ -16,6 +16,11 @@ board:
   host: "8300/8301"
   status: "Pre-on-air"
 talks_vara: false
+created: "2026-11-04"
+created_source: "No GitHub releases or tags. First commit: josevega2004-gif/Halcyon-modem, 2026-11-04."
+source:
+  - name: "josevega2004-gif/Halcyon-modem"
+    url: "https://github.com/josevega2004-gif/Halcyon-modem"
 tag: "halcyon"
 links: []
 last_updated: 2026-12-05

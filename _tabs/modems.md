@@ -26,12 +26,12 @@ The order of the modems in this list is not a ranking.
       <th>#</th>
       <th>Modem</th>
       <th>By</th>
+      <th>Created</th>
       <th>Licence</th>
       <th>Band</th>
       <th>On-air talks to</th>
       <th>Host</th>
       <th>Status</th>
-      <th>Updated</th>
     </tr>
   </thead>
   <tbody>
@@ -41,18 +41,22 @@ The order of the modems in this list is not a ranking.
         <td>{{ num }}</td>
         <td><a href="{{ m.url | relative_url }}" target="_blank" rel="noopener noreferrer">{{ m.title }}</a></td>
         <td>{{ m.board.by }}</td>
+        <td>{% if m.created and m.created != "" %}{{ m.created }}{% if m.created_from_source %}**{% endif %}{% if m.created_from_domain %}***{% endif %}{% else %}—{% endif %}</td>
         <td>{{ m.board.licence }}</td>
         <td>{{ m.board.band }}</td>
         <td>{% if m.talks_vara %}<strong>{{ m.board.on_air }}</strong>{% else %}{{ m.board.on_air }}{% endif %}</td>
         <td>{{ m.board.host }}</td>
         <td>{{ m.board.status }}</td>
-        <td>{{ m.last_updated | date: '%Y-%m-%d' }}</td>
       </tr>
     {% endfor %}
   </tbody>
 </table>
 
 \* VardeFM's shipped 0.3.2 is GPL-3.0-or-later. Dual MIT/Apache licensing is only on the unreleased master branch.
+
+\*\* Created date taken from the file dates in the project's source code.
+
+\*\*\* Created date is the date the project's website domain was registered. The project publishes no release history, so this is the earliest public date available.
 
 {% if source_post %}
 The board started as [{{ source_post.title }}]({{ source_post.url | relative_url }}), a snapshot as of 5 December 2026. This page is kept up to date as the modems change.
@@ -69,3 +73,8 @@ Independent testing by members of the ham radio community.
 {: #submit-an-update }
 
 The modem scene is moving fast, and the board is only as good as the information behind it. If you're a modem developer or a member of the community and you have a correction, a new release, on-air test results, or a modem that should be on the board, please send it in. Email me at [k3jsj@arrl.net](mailto:k3jsj@arrl.net?subject=MODEM%20BOARD%20UPDATE) with the subject line **"MODEM BOARD UPDATE"**.
+
+## Updates
+{: #updates }
+
+- **2026-12-06:** Added a Created column with first-release dates, source code links on every modem page, and the Community Testing section; SPEEDBIRD now shows VARA HF + SBP on air.

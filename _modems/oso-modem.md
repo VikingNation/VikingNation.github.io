@@ -16,6 +16,10 @@ board:
   host: "None claimed"
   status: "Design · Simulator"
 talks_vara: false
+created: "2026-11-10"
+created_source: "oso-modem white paper v0.1 published (va3oso.ca)"
+source: []
+source_note: "Not published yet. The white paper (v0.1, 2026-11-10) gives the code licence as Apache-2.0 but links to no repository or download."
 tag: "oso-modem"
 links:
   - name: "va3oso.ca"

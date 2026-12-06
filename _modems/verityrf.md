@@ -16,6 +16,13 @@ board:
   host: "8300/8301 + KISS"
   status: "Sim-tested"
 talks_vara: true
+created: "2026-11-04"
+created_from_domain: true
+created_source: "Domain verityrf.com registered 2026-11-04 (Verisign RDAP, registrar NameCheap). No release history exists: the source tarball has no git history and every file carries one placeholder timestamp."
+source:
+  - name: "verityrf-source.tar.gz"
+    url: "https://modem.verityrf.com/latest/verityrf-source.tar.gz"
+source_note: "Source download only; no public repository or release history."
 logo:
   path: "/images/2026/ham-modem-big-board/verityrf-logo.png"
   alt: "VerityRF logo"

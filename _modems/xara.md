@@ -16,6 +16,18 @@ board:
   host: "VARA host"
   status: "Forks live"
 talks_vara: true
+created: "2026-10-21"
+created_source: "No GitHub releases. First commit \"xara 0.1.0\" by x0rro, 2026-10-21 (preserved in 9M2PJU/xara and Computer-Tsu/xara-origin)."
+source:
+  - name: "Computer-Tsu/xara-origin (archive of the original)"
+    url: "https://github.com/Computer-Tsu/xara-origin"
+  - name: "9M2PJU/xara"
+    url: "https://github.com/9M2PJU/xara"
+  - name: "NR5P/xara"
+    url: "https://github.com/NR5P/xara"
+  - name: "Tom-Neverwinter/xara-streisand"
+    url: "https://github.com/Tom-Neverwinter/xara-streisand"
+source_note: "The original x0rro/xara repository was emptied when XARA was discontinued; these are the archive and the maintained forks."
 tag: "xara"
 links: []
 last_updated: 2026-12-05

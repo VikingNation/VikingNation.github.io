@@ -16,6 +16,11 @@ board:
   host: "8300/8301"
   status: "0.3.2 shipped"
 talks_vara: false
+created: "2026-10-17"
+created_source: "First GitHub release: v0.1.0, notepid/vardeFM, 2026-10-17."
+source:
+  - name: "notepid/vardeFM"
+    url: "https://github.com/notepid/vardeFM"
 tag: "vardefm"
 links: []
 last_updated: 2026-12-05

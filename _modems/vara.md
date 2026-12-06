@@ -16,6 +16,10 @@ board:
   host: "8300/8301"
   status: "Incumbent"
 talks_vara: false
+created: "2017-09-03"
+created_source: "EA5HVK blog post announcing VARA HF Modem (rosmodem.wordpress.com/2017/09/03/vara-hf-modem/)"
+source: []
+source_note: "Closed source (proprietary). No public source code."
 tag: "vara"
 links:
   - name: "varamodem.com"

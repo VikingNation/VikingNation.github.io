@@ -68,9 +68,15 @@ See `_modems/mercury.md` for a complete example.
 | `card.band` / `card.licence` / `card.status` / `card.platform` | `HF` / `GPL-3.0` / `Shipping` / `Linux · Win · Pi · iOS` | Long-form values for the card's stat table |
 | `board.by` / `board.licence` / `board.band` / `board.on_air` / `board.host` / `board.status` | `Rhizomatica` / … | Short-form values for the landing-page table (these differ slightly from the card, as in the post) |
 | `talks_vara`   | `false`                                      | Bold the "On-air talks to" cell when true |
+| `created`      | `"2023-06-22"`                              | First release in the source repository (earliest GitHub release; first commit if there are no releases). Shown in the board's Created column. Use `""` if unknown; the board shows "—" |
+| `created_source` | `"GitHub repo Rhizomatica/mercury created"` | Where the created date came from (not displayed) |
+| `created_from_source` | `true` | Optional. Adds `**` after the date on the board, with a footnote saying the date came from source-code file dates |
+| `created_from_domain` | `true` | Optional. Adds `***` after the date on the board, with a footnote saying the date is the project domain's registration date |
 | `logo.path` / `logo.alt` / `logo.w` / `logo.h` | `/images/…/mercury-logo.png` | Optional |
 | `tag`          | `mercury`                                    | Blog tag used for "Related posts" |
 | `links`        | list of `{ name, url }`                      | Project links (open in a new tab) |
+| `source`       | list of `{ name, url }`                      | Source code repositories or downloads, shown as "Source code:" on the page (new tab). Use `[]` if none |
+| `source_note`  | `"Closed source (proprietary)."`            | Optional note under the source links, or shown alone when there are none |
 | `last_updated` | `2026-12-05`                                 | Date the card was last verified |
 | `changelog`    | list of `{ date, note }`                     | Dated history, newest first |
 
@@ -107,8 +113,8 @@ Example: `https://k3jsj.net/modems/mercury/`
 - Short intro: what the tracker is, and the "Same plug ≠ same signal"
   explanation (host interface vs on-air waveform), condensed from the post.
 - The **BIG BOARD table** is generated from the collection, with columns:
-  # · Modem · By · Licence · Band · On-air talks to · Host · Status ·
-  Last updated.
+  # · Modem · By · Created · Licence · Band · On-air talks to · Host ·
+  Status. (The last-updated date appears only on each modem's page.)
   - The Modem name links to `/modems/<slug>/`.
   - "On-air talks to" is bold when `talks_vara: true`.
 - Note that the order isn't a ranking.
@@ -124,7 +130,7 @@ Sections, in order:
 2. **Logo** (if `logo` is set)
 3. **Team line**
 4. **Summary paragraph** (`description`)
-5. **Stat line table:** Band | Licence | Status | Platform
+5. **Stat line table:** Created | Band | Licence | Status | Platform (with the `**`/`***` footnote when set)
 6. **Characteristics:** On-air / Host / Strength / Watch-out (from the body)
 7. **Links**
 8. **Last updated:** `last_updated`
