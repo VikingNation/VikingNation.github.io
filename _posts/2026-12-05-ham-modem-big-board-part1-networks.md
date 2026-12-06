@@ -3,14 +3,14 @@ layout: post
 title: "Ham Radio Modem BIG BOARD, Part 1: The Networks"
 date: 2026-12-05 12:00:00 -0500
 categories: [hamradio, modems]
-tags: [winlink, varac, speedbird, radiopost, vara, mercury, aether, emcomm, big-board]
-description: "Part 1 of the Ham Radio Modem BIG BOARD series. Four ham radio data networks, Winlink RMS, VarAC, SPEEDBIRD and RadioPost, compared side by side as cards: who runs them, how big they are, which modems they use, and what to watch out for."
+tags: [winlink, varac, speedbird, radiopost, tprfn, vara, mercury, aether, emcomm, big-board]
+description: "Part 1 of the Ham Radio Modem BIG BOARD series. Five ham radio data networks, Winlink RMS, VarAC, SPEEDBIRD, RadioPost and TPRFN, compared side by side as cards: who runs them, how big they are, which modems they use, and what to watch out for."
 image:
   path: /images/2026/ham-modem-big-board/ham-modem-big-board-part1-networks.png
   alt: "\"The Modem BIG BOARD, Part 1 - Networks\" title card: racing team transporters in a speedway paddock branded Winlink, VarAC, SPEEDBIRD and RadioPost, above a garage with pit crews and a 12-slot scoring pylon."
 ---
 
-**BLUF:** Four networks now carry ham radio data traffic. **Winlink RMS** is the incumbent for radio email, with 1,588 stations. **VarAC** is the live-chat network, with 90,000+ operators. **SPEEDBIRD** is a new self-routing mesh, and **RadioPost** is a new federated email system with no central server. Each one is built on a different model: central, peer-to-peer, mesh or federated. That model decides what happens when a modem breaks, as VARA's 1 January 2027 change shows.
+**BLUF:** Five networks now carry ham radio data traffic. **Winlink RMS** is the incumbent for radio email, with 1,588 stations. **VarAC** is the live-chat network, with 90,000+ operators. **SPEEDBIRD** is a new self-routing mesh, **RadioPost** is a new federated email system with no central server, and **TPRFN** is an RF-only HF backbone that links packet BBS systems without the Internet. Each one is built on a different model: central, peer-to-peer, mesh, federated or RF-only backbone. That model decides what happens when a modem breaks, as VARA's 1 January 2027 change shows.
 {: .prompt-info }
 
 {% include embed/youtube.html id='aOPcV7kn8yg' %}
@@ -40,8 +40,9 @@ A **modem** turns data into audio and back again. A **network** is the service b
 | [↓](#card-varac) | [VarAC](https://www.varac-hamradio.com){:target="_blank" rel="noopener noreferrer"} | Oct 2021 | 4Z1AC | 90,000+ ops · 100+ countries\* | Peer-to-peer |
 | [↓](#card-speedbird) | [SPEEDBIRD](https://speedbird.io){:target="_blank" rel="noopener noreferrer"} | Alpha 2026 | Speedbird Foundation | No published total | Self-routing mesh |
 | [↓](#card-radiopost) | [RadioPost](https://github.com/KK4ODA/RadioPost){:target="_blank" rel="noopener noreferrer"} | Nov 2026 | KK4ODA + operators | Pilot scale | Federated |
+| [↓](#card-tprfn) | [TPRFN](https://www.tprfn.net){:target="_blank" rel="noopener noreferrer"} | Not stated (active by Jun 2025) | Volunteer hub operators | ~21 hubs (US + Quebec) | RF-only HF backbone |
 
-Winlink count: K3JSJ count of Winlink Express channel lists, 11 Nov 2026. \*VarAC figure is the project's own homepage count.
+Winlink count: K3JSJ count of Winlink Express channel lists, 11 Nov 2026. \*VarAC figure is the project's own homepage count. TPRFN hub count is from its hub profiles page, 6 Dec 2026.
 
 ## How to read a network card
 
@@ -75,7 +76,7 @@ The incumbent. Your client connects by radio to a volunteer RMS gateway, the gat
 
 Links: [winlink.org](https://winlink.org){:target="_blank" rel="noopener noreferrer"} · [RMS Radar](https://rmsradar.ku0hn.radio){:target="_blank" rel="noopener noreferrer"}
 
-[↑ Return to BIG BOARD](#the-networks-at-a-glance)
+[↑ Return to NETWORK LIST](#the-networks-at-a-glance)
 
 ---
 
@@ -99,7 +100,7 @@ A full-featured application supporting chat, bulletin boards, file sharing, and 
 
 Links: [varac-hamradio.com](https://www.varac-hamradio.com){:target="_blank" rel="noopener noreferrer"}
 
-[↑ Return to BIG BOARD](#the-networks-at-a-glance)
+[↑ Return to NETWORK LIST](#the-networks-at-a-glance)
 
 ---
 
@@ -123,7 +124,7 @@ A station that runs many radios at once and relays traffic for others. SBP mesh 
 
 Links: [speedbird.io](https://speedbird.io){:target="_blank" rel="noopener noreferrer"}
 
-[↑ Return to BIG BOARD](#the-networks-at-a-glance)
+[↑ Return to NETWORK LIST](#the-networks-at-a-glance)
 
 ---
 
@@ -147,7 +148,29 @@ Email by radio with no central server. Your address lives at your post office's 
 
 Links: [GitHub: KK4ODA/RadioPost](https://github.com/KK4ODA/RadioPost){:target="_blank" rel="noopener noreferrer"}
 
-[↑ Return to BIG BOARD](#the-networks-at-a-glance)
+[↑ Return to NETWORK LIST](#the-networks-at-a-glance)
+
+### TPRFN: RF Forwarding
+{: #card-tprfn }
+
+![TPRFN PKTNET trophy: a faceted crystal globe engraved "TPRFN, The Packet Radio Forwarding Network, Multi Mode Digital Access" on a wooden stand reading "Keep the packets moving"](/images/2026/ham-modem-big-board/tprfn-logo.png){: w="128" h="160" .normal}
+
+**The Packet Radio RF Forwarding Network · contact Glenn, N3MEL**
+
+Links existing VHF/UHF packet systems and standalone BPQ nodes over HF, mainly with VARA HF on NVIS paths, so BBS mail and chat can move between regions with no Internet (AXIP) links. Full-time hub stations forward for part-time polling stations.
+
+| Launched | Run by | Scale | Model |
+|---|---|---|---|
+| Not stated (active by Jun 2025) | Volunteer hub operators | ~21 hubs (US + Quebec) | RF-only HF backbone |
+
+- **Job:** Store-and-forward BBS messaging, keyboard chat, file transfer and NTS traffic for EmComm when the Internet and cell networks are down. The site has guides for routing between the BBS network and Winlink or VarAC.
+- **Modems:** VARA HF primarily, plus ARDOP and other modes. Local VHF/UHF AX.25 packet feeds the hubs.
+- **Strength:** No Internet in the path. Each hub pairs with its nearest NVIS station at the lowest reliable power. Runs on BPQ32/LinBPQ, with a live hub map and a network health dashboard.
+- **Watch-out:** Leans mainly on VARA HF, so the VARA churn this fall matters here too. The site gives no founding date or total station count, and asks for more hubs, especially in the Midwest and Central US.
+
+Links: [tprfn.net](https://www.tprfn.net){:target="_blank" rel="noopener noreferrer"} · [Live hub status](https://tprfn.k1ajd.net/){:target="_blank" rel="noopener noreferrer"} · [Join TPRFN](https://www.tprfn.net/join-tprfn){:target="_blank" rel="noopener noreferrer"}
+
+[↑ Return to NETWORK LIST](#the-networks-at-a-glance)
 
 ---
 
@@ -157,6 +180,7 @@ Links: [GitHub: KK4ODA/RadioPost](https://github.com/KK4ODA/RadioPost){:target="
 - **VarAC** is peer-to-peer for chat, file sharing, and message parking.
 - **SPEEDBIRD** routes around a missing station with a mesh.
 - **RadioPost** uses federation: many post offices, one published protocol, and no owner of the whole network.
+- **TPRFN** keeps the Internet out of the path entirely: HF hubs forward BBS traffic to each other over RF.
 
 ## Finding a gateway: RMS Radar and PSKReporter
 
@@ -175,7 +199,7 @@ Links: [GitHub: KK4ODA/RadioPost](https://github.com/KK4ODA/RadioPost){:target="
 
 ## Sources
 
-Snapshot 5 Dec 2026. Sources: winlink.org, varac-hamradio.com, speedbird.io, github.com/KK4ODA/RadioPost, RMS Radar, and the K3JSJ count of Winlink Express channel lists (11 Nov 2026). Where a project publishes no user total, the card says so.
+Snapshot 5 Dec 2026. Sources: winlink.org, varac-hamradio.com, speedbird.io, github.com/KK4ODA/RadioPost, tprfn.net (TPRFN added 6 Dec 2026), RMS Radar, and the K3JSJ count of Winlink Express channel lists (11 Nov 2026). Where a project publishes no user total, the card says so.
 
 ## Related posts
 
