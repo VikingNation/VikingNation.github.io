@@ -13,6 +13,10 @@ image:
 **BLUF:** There are now **12 modems** on the [MODEMS BIG BOARD](/modems/){:target="_blank" rel="noopener noreferrer"}, and **11 of them are open source**. Most of the new ones copy VARA's *host interface* (TCP 8300/8301), so Winlink, Pat, VarAC and Trimode can drive them unchanged. That does **not** mean they speak VARA over the air. Only VARA itself, the XARA family, VerityRF and opennmsmodem (plus SPEEDBIRD's VARA HF mode) can work an existing VARA station on RF.
 {: .prompt-info }
 
+{% include embed/youtube.html id='NE-qWGw5Ur0' %}
+
+<a href="https://youtu.be/NE-qWGw5Ur0" target="_blank" rel="noopener noreferrer">Watch on YouTube: Modem BIG BOARD Part-2 : The Modem race</a>
+
 ## About the BIG BOARD series
 
 - [**Part 1: The Networks**]({% post_url 2026-12-05-ham-modem-big-board-part1-networks %})

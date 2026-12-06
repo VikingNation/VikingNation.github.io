@@ -13,6 +13,10 @@ image:
 **BLUF:** Four networks now carry ham radio data traffic. **Winlink RMS** is the incumbent for radio email, with 1,588 stations. **VarAC** is the live-chat network, with 90,000+ operators. **SPEEDBIRD** is a new self-routing mesh, and **RadioPost** is a new federated email system with no central server. Each one is built on a different model: central, peer-to-peer, mesh or federated. That model decides what happens when a modem breaks, as VARA's 1 January 2027 change shows.
 {: .prompt-info }
 
+{% include embed/youtube.html id='aOPcV7kn8yg' %}
+
+<a href="https://youtu.be/aOPcV7kn8yg" target="_blank" rel="noopener noreferrer">Watch on YouTube: Modem BIG BOARD Part-1 The Networks</a>
+
 ## About the BIG BOARD series
 
 A lot has changed in the ham radio data world since October. New open-source modems appear almost every week, and new networks are being built on top of them. The BIG BOARD puts every network and every modem on the same card, with the same stat line and the same characteristics, so you can compare them like a set of baseball cards.
