@@ -2,7 +2,7 @@
 layout: post
 title: "VARA update: HF 4.9.3 and FM 4.4.3 released"
 date: 2026-11-20 09:33:00 -0500
-categories: [hamradio, vara]
+categories: [hamradio, modems]
 tags: [vara, winlink, varac]
 description: "The VARA HF 4.9.2 and FM 4.4.2 releases meant to restore compatibility did not connect to older versions in operator testing. VARA HF 4.9.3 and FM 4.4.3 followed on November 20."
 image:

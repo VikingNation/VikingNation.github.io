@@ -2,7 +2,7 @@
 layout: post
 title: "Announcement - VarAC Wednesday Pioneer Award"
 date: 2025-07-20
-categories: [varac, events, hamradio]
+categories: [hamradio, varac-wed, events]
 tags: [varac, wednesday, hamradio, digitalmodes, community, challenge]
 ---
 

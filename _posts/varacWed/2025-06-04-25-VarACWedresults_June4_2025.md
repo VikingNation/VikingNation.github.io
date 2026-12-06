@@ -2,7 +2,7 @@
 layout: post
 title: "Results - VarAC Wednesday June 4, 2025"
 date: 2025-06-04
-categories: [varac, events, hamradio]
+categories: [hamradio, varac-wed, events]
 tags: [varac, wednesday, hamradio, digitalmodes, community, challenge]
 ---
 

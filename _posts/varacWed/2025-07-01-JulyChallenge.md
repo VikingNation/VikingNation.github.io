@@ -2,7 +2,7 @@
 layout: post
 title: "VarAC Wednesday July Challenge: 2^7"
 date: 2025-06-30
-categories: [varac, events, hamradio]
+categories: [hamradio, varac-wed, events]
 tags: [varac, wednesday, hamradio, digitalmodes, community, challenge]
 ---
 

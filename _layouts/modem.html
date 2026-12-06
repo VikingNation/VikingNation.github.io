@@ -1,0 +1,95 @@
+---
+layout: default
+---
+
+{% comment %}
+  One modem page, generated from a file in _modems/.
+  Field reference: MODEMS-site-spec.md, section 4.
+{% endcomment %}
+
+{% include lang.html %}
+
+{% assign num = page.number | prepend: '0' | slice: -2, 2 %}
+{% assign source_post = site.posts | where: 'slug', 'ham-modem-big-board-part2-modems' | first %}
+
+<article class="px-1 modem-card">
+  <h1 class="dynamic-title">#{{ num }} {{ page.title }} · {{ page.card.band }}</h1>
+
+  <div class="content">
+    {% if page.logo %}
+      {% capture logo_md %}![{{ page.logo.alt }}]({{ page.logo.path }}){: w="{{ page.logo.w }}" h="{{ page.logo.h }}" .normal}{% endcapture %}
+      {{ logo_md | markdownify }}
+    {% endif %}
+
+    <p><strong>{{ page.team }}</strong></p>
+
+    {{ page.description | markdownify }}
+
+    <table>
+      <thead>
+        <tr><th>Band</th><th>Licence</th><th>Status</th><th>Platform</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ page.card.band }}</td>
+          <td>{{ page.card.licence }}</td>
+          <td>{{ page.card.status }}</td>
+          <td>{{ page.card.platform }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    {{ content }}
+
+    {% if page.links and page.links.size > 0 %}
+      <p>
+        Links:
+        {% for link in page.links -%}
+          <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.name }}</a>
+          {%- unless forloop.last %} · {% endunless %}
+        {%- endfor %}
+      </p>
+    {% endif %}
+
+    <p>
+      <strong>Last updated:</strong>
+      {{ page.last_updated | date: '%-d %b %Y' }}
+    </p>
+
+    {% if page.changelog and page.changelog.size > 0 %}
+      <h2 id="change-log">Change log</h2>
+      <ul>
+        {% for entry in page.changelog %}
+          <li>
+            <strong>{{ entry.date | date: '%-d %b %Y' }}:</strong>
+            {{ entry.note | markdownify | remove: '<p>' | remove: '</p>' | strip }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% assign related = site.tags[page.tag] %}
+    <h2 id="related-posts">Related posts</h2>
+    {% if related and related.size > 0 %}
+      <ul>
+        {% for post in related %}
+          <li>
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            <span class="text-muted">({{ post.date | date: '%-d %b %Y' }})</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No posts tagged <code>{{ page.tag }}</code> yet.</p>
+    {% endif %}
+
+    {% if source_post %}
+      <p class="text-muted">
+        This modem was first published in
+        <a href="{{ source_post.url | relative_url }}">{{ source_post.title }}</a>.
+      </p>
+    {% endif %}
+
+    <p><a href="{{ '/modems/' | relative_url }}">↑ Back to MODEMS BIG BOARD</a></p>
+  </div>
+</article>

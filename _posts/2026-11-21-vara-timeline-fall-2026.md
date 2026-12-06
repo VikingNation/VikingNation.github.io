@@ -2,7 +2,7 @@
 layout: post
 title: "VARA Timeline, Fall 2026"
 date: 2026-11-21 18:55:00 -0500
-categories: [hamradio, vara]
+categories: [hamradio, modems]
 tags: [vara, xara, varac, winlink, nomoresecrets]
 description: "Key events in the VARA space, from the release of the open-source XARA modem on October 21 to the No More Secrets specification on November 21, 2026."
 ---

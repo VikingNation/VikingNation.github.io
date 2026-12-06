@@ -2,7 +2,7 @@
 layout: post
 title: "How many Winlink RMS gateways the VARA 1/1/2027 change could affect"
 date: 2026-11-14
-categories: [hamradio, vara]
+categories: [hamradio, modems]
 tags: [vara, winlink, rms]
 description: "Of 1,588 Winlink RMS stations in the public channel lists, 1,072 offer VARA and 360 offer nothing but VARA. These are the stations a VARA version mismatch could affect once the January 1, 2027 compatibility change takes effect."
 image:

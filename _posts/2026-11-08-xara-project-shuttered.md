@@ -2,7 +2,7 @@
 layout: post
 title: "XARA Project shuttered"
 date: 2026-11-08
-categories: [hamradio, vara]
+categories: [hamradio, modems]
 tags: [vara, xara]
 description: "Around 2300 UTC on Sunday, November 8th, x0rro, the developer of XARA, shut down the project and removed all source code from the GitHub repository."
 image:

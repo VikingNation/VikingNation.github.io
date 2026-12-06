@@ -1,0 +1,23 @@
+---
+---
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/*
+ * Home page post previews: show the whole image instead of cropping it.
+ * On wider screens Chirpy stretches the preview box to the height of the
+ * post summary beside it, and `object-fit: cover` then cuts off the left
+ * and right of the image. `contain` scales the image to fit inside the box
+ * at any window size; any leftover space shows the theme's image background.
+ */
+#post-list .card .preview-img img {
+  -o-object-fit: contain;
+  object-fit: contain;
+}

@@ -2,7 +2,7 @@
 layout: post
 title: "Ham Radio Modem BIG BOARD, Part 1: The Networks"
 date: 2026-12-05 12:00:00 -0500
-categories: [hamradio, digital]
+categories: [hamradio, modems]
 tags: [winlink, varac, speedbird, radiopost, vara, mercury, aether, emcomm, big-board]
 description: "Part 1 of the Ham Radio Modem BIG BOARD series. Four ham radio data networks, Winlink RMS, VarAC, SPEEDBIRD and RadioPost, compared side by side as cards: who runs them, how big they are, which modems they use, and what to watch out for."
 image:

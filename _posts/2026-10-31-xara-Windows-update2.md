@@ -2,7 +2,7 @@
 layout: post
 title: "Update: Xara Modem Running on Windows"
 date: 2026-10-31 12:00:00 -0400
-categories: [software]
+categories: [software, modems]
 tags: [software, vara, xara, varac, flrig, ic-7300]
 ---
 

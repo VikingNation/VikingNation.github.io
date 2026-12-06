@@ -1,0 +1,37 @@
+---
+title: "MODEM73"
+number: 11
+team: "RFnexus"
+description: "An open software modem for any radio with 2,400 Hz of bandwidth. It decodes three families at once: OFDM for speed, ROBUST for fading HF and MFSK for weak signals."
+card:
+  band: "HF / VHF / UHF"
+  licence: "Open source"
+  status: "Shipping · v2.4.2"
+  platform: "Linux · Win · Mac · Pi · Android"
+board:
+  by: "RFnexus"
+  licence: "Open source"
+  band: "HF / VHF / UHF"
+  on_air: "MODEM73 only"
+  host: "KISS"
+  status: "Shipping · v2.4.2"
+talks_vara: false
+logo:
+  path: "/images/2026/ham-modem-big-board/modem73-logo.png"
+  alt: "MODEM73 logo"
+  w: 393
+  h: 80
+tag: "modem73"
+links:
+  - name: "modem73.app"
+    url: "https://modem73.app"
+last_updated: 2026-12-05
+changelog:
+  - date: 2026-12-05
+    note: "Added from BIG BOARD Part 2."
+---
+
+- **On-air:** MODEM73 only. Its own waveform, not VARA on RF. SSB, AM and FM are all supported, with no flat-audio mod needed.
+- **Host:** **KISS, not VARA host.** KISS over TCP 8001 plus a JSON control port on 8073. APRS clients, packet BBS, HamIRC and Reticulum drive it.
+- **Strength:** OFDM from about 790 bit/s to over 17 kbit/s in 2,400 Hz (BPSK to QAM4096). ROBUST runs 149 to 1,150 bit/s for NVIS and fading paths. The receiver hears all three families at once. KM6LYW's Pi demos ran QAM16 at 3.6 kbit/s on air.
+- **Watch-out:** The KISS plug is different from the VARA 8300/8301 plug most other modems use, so Winlink use is via packet/KISS. All stations must run the same version for the newest features. The Windows build is a separate, experimental fork.

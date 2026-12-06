@@ -1,0 +1,37 @@
+---
+title: "VerityRF"
+number: 6
+team: "Independent project"
+description: "An open soundcard modem that implements VARA HF and FM on the air, plus **verityrf-observer**, which decodes other stations' VARA sessions."
+card:
+  band: "HF / FM"
+  licence: "GPL-3.0+"
+  status: "New · Sim-tested"
+  platform: "Linux · Win · Android"
+board:
+  by: "Independent"
+  licence: "GPL-3.0+"
+  band: "HF / FM"
+  on_air: "VARA"
+  host: "8300/8301 + KISS"
+  status: "Sim-tested"
+talks_vara: true
+logo:
+  path: "/images/2026/ham-modem-big-board/verityrf-logo.png"
+  alt: "VerityRF logo"
+  w: 80
+  h: 77
+tag: "verityrf"
+links:
+  - name: "verityrf.com"
+    url: "https://verityrf.com"
+last_updated: 2026-12-05
+changelog:
+  - date: 2026-12-05
+    note: "Added from BIG BOARD Part 2."
+---
+
+- **On-air:** **VARA, true compatibility** (project claim, sim-tested).
+- **Host:** 8300/8301, KISS on 8100. HF 500 / 2300 / 2750 Hz; FM narrow/wide.
+- **Strength:** Byte-for-byte delivery checks against VARA HF 4.9.3 and FM 4.4.3 in paired runs.
+- **Watch-out:** Testing was on *simulated* channels, not on-air reports. The project itself steers new HF users to Mercury and recommends against VARA, including its own VARA implementation.

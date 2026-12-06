@@ -2,7 +2,7 @@
 layout: post
 title: "VARA breaks 2027, part 2: what happens when one station upgrades"
 date: 2026-11-13 22:27:12 -0500
-categories: [hamradio, vara]
+categories: [hamradio, modems]
 tags: [vara, varac, winlink]
 description: "A demonstration of what happens on the air when one station has upgraded to the new VARA release and the other has not."
 image:

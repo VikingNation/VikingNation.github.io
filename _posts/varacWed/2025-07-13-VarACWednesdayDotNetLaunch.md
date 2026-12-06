@@ -2,7 +2,7 @@
 layout: post
 title: "VarACWednesday.net official launch!"
 date: 2025-07-13
-categories: [varac, events, hamradio]
+categories: [hamradio, varac-wed, events]
 tags: [varac, wednesday, hamradio, digitalmodes, community, challenge]
 ---
 

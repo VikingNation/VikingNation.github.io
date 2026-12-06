@@ -48,6 +48,10 @@ collections:
     sort_by: order
   pages:
     output: true
+  modems:
+    output: true
+    permalink: /modems/:name/
+    sort_by: number
 
 defaults:
   - scope:
@@ -61,6 +65,11 @@ defaults:
       type: pages
     values:
       layout: page
+  - scope:
+      path: ""
+      type: modems
+    values:
+      layout: modem
 
 kramdown:
   input: GFM
@@ -96,5 +105,6 @@ exclude:
   - README.md
   - CNAME
   - SITE_REVIEW.md
+  - MODEMS-site-spec.md
   - node_modules
   - "*.gemspec"

@@ -2,7 +2,7 @@
 layout: post
 title: "Release: XARA modem and Windows port"
 date: 2026-10-31
-categories: [software]
+categories: [software, modems]
 tags: [software, vara, xara]
 ---
 
