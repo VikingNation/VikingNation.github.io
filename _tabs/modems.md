@@ -58,6 +58,13 @@ The order of the modems in this list is not a ranking.
 The board started as [{{ source_post.title }}]({{ source_post.url | relative_url }}), a snapshot as of 5 December 2026. This page is kept up to date as the modems change.
 {% endif %}
 
+## Community Testing
+{: #community-testing }
+
+Independent testing by members of the ham radio community.
+
+- **Jeremy (VA3ZTF): hf-modem-bench.** A project testing modems with Winlink. Current report: [wgn-report.pdf](https://github.com/jjones9527/hf-modem-bench/blob/main/docs/wgn-report.pdf){:target="_blank" rel="noopener noreferrer"} · Project: [jjones9527/hf-modem-bench](https://github.com/jjones9527/hf-modem-bench){:target="_blank" rel="noopener noreferrer"}
+
 ## Help keep the board up to date
 {: #submit-an-update }
 
