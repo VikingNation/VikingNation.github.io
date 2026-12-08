@@ -42,6 +42,13 @@ The easiest way to make a QSO is to be on the air when many other VarAC operator
 
 Even if you don't take part in the net itself, these are good times to call CQ. Operators are at their radios, and many are happy to chat after the net.
 
+You can also set up a QSO ahead of time. Post a message in one of these communities, then meet on the air at the time you agree on:
+
+- **[VarAC Community Telegram channel](https://t.me/+UduFxPTOXZIzYjlk){:target="_blank" rel="noopener noreferrer"}**
+- **[VARA Operators - Digital Mode for HF Radio](https://www.facebook.com/search/top?q=vara%20operators%20-%20digital%20mode%20for%20hf%20radio){:target="_blank" rel="noopener noreferrer"}** Facebook group
+
+Say which band and time (in UTC) work for you, and where you are. Someone is usually happy to try a path with you.
+
 ## 4. Have a better conversation: "Yes, and..."
 
 Getting connected is only half of a good QSO. Mark Rosneck, **KB0US**, wrote a short article, [*Yes, and... Using an Improv Technique for Better QSOs*](https://docs.google.com/uc?export=download&id=1JHI4El5RyYzRxdykhgBjtSfIvKHv-XbR){:target="_blank" rel="noopener noreferrer"}. His point is that the most important VarAC skill is not technical. It is the ability to have a meaningful chat with someone you can't see or hear.
