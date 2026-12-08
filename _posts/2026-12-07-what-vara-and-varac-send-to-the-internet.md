@@ -5,9 +5,10 @@ date: 2026-12-07
 categories: [hamradio, modems]
 tags: [vara, varac, wireshark, privacy, packet-capture]
 description: "I ran Wireshark on my VARA HF 4.9.2 and 4.9.3 and VarAC test bench to see what each program sends over the internet. VarAC checks in with its server and Dropbox at start-up. VARA 4.9.2 reports your call sign when it changes, and both versions check for updates at start-up. Entering a license key and making QSOs sent nothing."
+image:
+  path: /images/2026/what-vara-and-varac-send-to-the-internet/vara-phones-home-its-all-good.png
+  alt: "A shrugging man in rustic peasant clothes and a head wrap, holding a walking stick, under the words \"VARA PHONES HOME - IT'S ALL GOOD\", with a K3JSJ badge in the corner."
 ---
-
-<!-- TODO: header image (image: path/alt in the front matter) -->
 
 **BLUF:** I captured every packet my test bench sent while I started, used and set up VARA HF 4.9.2 and VarAC. **VarAC** checks in with its own server (`varac.hopp.to`) and downloads a few small files from Dropbox each time it starts. **VARA** sent two kinds of messages to a server under the developer's call sign (`EA5HVK.ddns.net`): a small UDP packet with **the version and your call sign** when I changed the call sign on 4.9.2, and a short **update check** with only the version number when "check internet for updates" was on and VARA started. **VARA HF 4.9.3** sent only the update check: entering my call sign and license key, and turning on 500 Hz and KISS, sent nothing. **During a connect, a QSO and a disconnect, neither program sent anything to the internet.**
 {: .prompt-info }
