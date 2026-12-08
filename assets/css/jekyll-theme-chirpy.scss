@@ -21,3 +21,23 @@
   -o-object-fit: contain;
   object-fit: contain;
 }
+
+/*
+ * Post page header image: keep the image's own shape.
+ * Chirpy forces the header image into a 1200x630 (40:21) box, which
+ * stretches or crops images with a different shape (e.g. a 3:2 photo).
+ * This lets the image fill the column width and scale its height to match,
+ * at any window size.
+ */
+a.preview-img {
+  display: block;
+  aspect-ratio: auto;
+  height: auto;
+}
+
+a.preview-img img {
+  width: 100%;
+  height: auto;
+  -o-object-fit: contain;
+  object-fit: contain;
+}

@@ -5,6 +5,9 @@ date: 2026-12-07
 categories: [hamradio, varac]
 tags: [varac, vara, pskreporter, propagation, superstation, varac-wednesday, operating-tips]
 description: "Can't find anyone to chat with on VarAC? Check band conditions, look at PSKReporter, get on the air when others are active, use KB0US's 'Yes, and...' technique, and join SUPERSTATION. Includes statistics from SUPERSTATION I through VIII."
+image:
+  path: /images/2026/tips-for-making-varac-qsos/make-more-varac-qsos.jpg
+  alt: "Make More VarAC QSOs! More Contacts... More Fun! A smiling ham radio operator in headphones in front of the VarAC program on a monitor, with a Yaesu radio tuned to 14.105.000 and a globe with glowing connections."
 ---
 
 **BLUF:** Most VarAC QSOs happen when you are on the right band at the right time. Check band conditions first. Then use PSKReporter to see who is on the air. Get on the radio when other operators are active, such as VarAC Wednesday, SEEN Saturday and the VarAC EMCOMM net. When you connect, use Mark's "Yes, and..." technique to keep the conversation going. To get a lot of practice, join SUPERSTATION. In eight events, **640 different callsigns** took part in more than **1,400 human-to-human QSOs**, for over **580 hours** of keyboard-to-keyboard conversation.
