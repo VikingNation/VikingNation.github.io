@@ -20,8 +20,6 @@ Propagation decides which bands are worth your time. A few minutes of checking c
 - **Time of day.** As a rule of thumb, 20 m and higher bands are best in daylight. 40 m and 80 m are best in the evening and at night.
 - **Know the path you want.** A propagation tool such as [VOACAP Online](https://www.voacap.com/hf/){:target="_blank" rel="noopener noreferrer"} predicts when a band opens between your QTH and a target area.
 
-<!-- TODO (author): add your own favorite band/time combinations for VarAC here. -->
-
 ## 2. See who is on the air with PSKReporter
 
 Band forecasts are predictions. [PSKReporter](https://pskreporter.info/pskmap.html){:target="_blank" rel="noopener noreferrer"} shows what is actually being heard right now. VarAC stations send beacons that advertise their call and services, and those beacons show up on the PSKReporter map.
@@ -29,8 +27,6 @@ Band forecasts are predictions. [PSKReporter](https://pskreporter.info/pskmap.ht
 - **Who is active.** Filter the map for VarAC and look for stations heard in the last 15 to 30 minutes. Those operators are on the air now.
 - **Is your signal getting out?** Send a beacon, then search PSKReporter for your own call. The map shows who heard you and at what SNR.
 - **Which band is open.** If your beacon is heard well on 20 m but not on 40 m, you know where to call CQ.
-
-<!-- TODO (author): confirm the exact PSKReporter mode name to filter on for VarAC beacons, and consider adding a screenshot. -->
 
 ## 3. Be on the radio when other operators are active
 
