@@ -45,7 +45,7 @@ Even if you don't take part in the net itself, these are good times to call CQ. 
 You can also set up a QSO ahead of time. Post a message in one of these communities, then meet on the air at the time you agree on:
 
 - **[VarAC Community Telegram channel](https://t.me/+UduFxPTOXZIzYjlk){:target="_blank" rel="noopener noreferrer"}**
-- **[VARA Operators - Digital Mode for HF Radio](https://www.facebook.com/search/top?q=vara%20operators%20-%20digital%20mode%20for%20hf%20radio){:target="_blank" rel="noopener noreferrer"}** Facebook group
+- **[VARA Operators - Digital Mode for HF Radio](https://www.facebook.com/groups/varahf){:target="_blank" rel="noopener noreferrer"}** Facebook group
 
 Say which band and time (in UTC) work for you, and where you are. Someone is usually happy to try a path with you.
 
