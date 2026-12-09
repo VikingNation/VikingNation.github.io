@@ -4,13 +4,13 @@ title: "What do VARA and VarAC send to the internet? I captured the packets"
 date: 2026-12-07
 categories: [hamradio, modems]
 tags: [vara, varac, wireshark, privacy, packet-capture]
-description: "I ran Wireshark on my VARA HF 4.9.2 and 4.9.3 and VarAC test bench to see what each program sends over the internet. VarAC checks in with its server and Dropbox at start-up. VARA 4.9.2 reports your call sign when it changes, and both versions check for updates at start-up. Entering a license key and making QSOs sent nothing."
+description: "I ran Wireshark on my VARA HF 4.9.2 and 4.9.3 and VarAC test bench to see what each program sends over the internet. VarAC checks for a new version at start-up, and this check can be turned off. VARA 4.9.2 reports your call sign when it changes, and both versions check for updates at start-up, a check the user can turn off. Entering a license key and making QSOs sent nothing."
 image:
   path: /images/2026/what-vara-and-varac-send-to-the-internet/vara-phones-home-its-all-good.png
-  alt: "El tío la Vara — a tongue-in-cheek take that the call-backs observed from VARA are OK and no big deal."
+  alt: "El tío la Vara — a tongue-in-cheek take that the update checks observed from VARA are OK and no big deal."
 ---
 
-**BLUF:** I captured every packet my test bench sent while I started, used and set up VARA HF 4.9.2 and VarAC. **VarAC** checks in with its own server (`varac.hopp.to`) and downloads a few small files from Dropbox each time it starts. **VARA** sent two kinds of messages to a server under the developer's call sign (`EA5HVK.ddns.net`): a small UDP packet with **the version and your call sign** when I changed the call sign on 4.9.2, and a short **update check** with only the version number when "check internet for updates" was on and VARA started. **VARA HF 4.9.3** sent only the update check: entering my call sign and license key, and turning on 500 Hz and KISS, sent nothing. **During a connect, a QSO and a disconnect, neither program sent anything to the internet.** It does not look like there is anything to be concerned with. If community members have factual information with details, that is welcomed and the author would be glad to update. Send information to my email address listed on the website.
+**BLUF:** I captured every packet my test bench sent while I started, used and set up VARA HF 4.9.2 and VarAC. **VarAC** downloads a file that contains the latest version number. It is possible to disable this update check in VarAC. **VARA** sent two kinds of messages to a server under the developer's call sign (`EA5HVK.ddns.net`): a small UDP packet with **the version and your call sign** when I changed the call sign on 4.9.2, and a short **update check** with only the version number when "check internet for updates" was on and VARA started. Like VarAC's, VARA's update check can be turned off by the user. **VARA HF 4.9.3** sent only the update check: entering my call sign and license key, and turning on 500 Hz and KISS, sent nothing. **During a connect, a QSO and a disconnect, neither program sent anything to the internet.** It does not look like there is anything to be concerned about. If community members have factual information with details, it is welcome, and I would be glad to update the post. Send it to the email address listed on this website.
 {: .prompt-info }
 
 ## Why I looked
@@ -32,15 +32,17 @@ The capture also picked up everything else on the PC: Windows, Office, Teams, my
 
 ### 1. VarAC at start-up
 
+VarAC will check for a software update when the application starts. VarAC provides an option to allow the operator to turn update checking off.
+
 Within two seconds of starting, each copy of VarAC made a handful of HTTPS connections:
 
-| Server | What it probably is |
+| Host | What it probably is |
 |---|---|
-| `varac.hopp.to` | VarAC's own server: version check and announcements |
+| `varac.hopp.to` | A service that is part of Wix and is used as part of the new-version check |
 | `www.dropbox.com` | A Dropbox link |
-| `*.dl.dropboxusercontent.com` | Downloads of one or two small files from Dropbox |
+| `*.dl.dropboxusercontent.com` | Downloads of one or two small files that contain the most recent version number and a link to download it |
 
-Each connection was only 8 to 11 packets, so these are small requests, not a steady stream. It's all encrypted, so I can't see what was in them. I restarted VarAC later and it did the same thing again. After start-up, VarAC sent nothing else to the internet.
+Each connection was only 8 to 11 packets, so these are small requests, not a steady stream. It's all encrypted (good practice), so I can't see what was in them. I restarted VarAC later and it did the same thing again. After start-up, VarAC sent nothing else to the internet.
 
 ### 2. VARA at start-up: a name lookup
 
@@ -70,7 +72,7 @@ When I opened the Setup menu on that VARA, it showed a pop-up saying the modem n
 
 ### 6. "Check internet for updates"
 
-I turned on VARA's **check internet for updates** option on both copies. **Nothing was sent when I turned it on.** The check happens when VARA starts.
+I turned on VARA's **check internet for updates** option on both copies. **Nothing was sent when I turned it on.** The check happens when VARA starts. The option can be turned off by the user: with it off, VARA made no update check at start-up (see section 2, where VARA only did a name lookup).
 
 When I restarted both VARAs, each one made one short TCP connection to `EA5HVK.ddns.net` on port 8002. It's plain text again. VARA sent 16 bytes, and the server sent back 2 bytes and closed the connection:
 
@@ -87,7 +89,7 @@ Next I closed both copies of 4.9.2 and ran **VARA HF 4.9.3** (the 2026-11-30 upd
 
 ### Start-up: the same update check
 
-VARA 4.9.3 made the same update check as 4.9.2. The only change is the version number:
+VARA 4.9.3 made the same update check as 4.9.2, controlled by the same "check internet for updates" option, which the user can turn off. The only change is the version number:
 
 ```
 VARA   -> server:  01 0D 0D 0D 0D 0D "4.9.3" 0D "HF" 0D 0E
@@ -127,11 +129,11 @@ I want to be clear about the limits here. I only tried this against 4.9.3, with 
 
 | Program | When | Server | What is sent |
 |---|---|---|---|
-| VarAC | Each start-up | `varac.hopp.to`, Dropbox | Encrypted HTTPS; small requests and small downloads |
+| VarAC | Each start-up (the user can disable it) | `varac.hopp.to`, Dropbox | Encrypted HTTPS; small requests used as part of software update checker |
 | VARA | Start-up | `EA5HVK.ddns.net` | DNS lookup only |
 | VARA 4.9.2 | When the call sign is set or changed | `EA5HVK.ddns.net`, UDP 8003 | Plain text: version and call signs |
 | VARA 4.9.3 | Call sign and license key entered | none | Nothing |
-| VARA 4.9.2 and 4.9.3 | Start-up, with "check for updates" on | `EA5HVK.ddns.net`, TCP 8002 | Plain text: version and band variant |
+| VARA 4.9.2 and 4.9.3 | Start-up, with "check for updates" on (the user can disable it) | `EA5HVK.ddns.net`, TCP 8002 | Plain text: version and band variant |
 | VARA's server (reply) | Answering the update check | `EA5HVK.ddns.net`, TCP 8002 | 2 bytes back: `04 0E` = update available, `05 0E` = nothing new (likely, not confirmed) |
 | VARA 4.9.3 | 500 Hz and KISS turned on, then restart | `EA5HVK.ddns.net`, TCP 8002 | The same update check; the settings aren't sent |
 | VarAC and VARA 4.9.2 | Connect, QSO, disconnect | none | Nothing |
@@ -140,6 +142,7 @@ What this means for you:
 
 - **Your QSOs don't go to the internet.** The traffic between VarAC and VARA stays on your PC, and nothing went out during a session.
 - **VARA HF 4.9.2 tells its developer your call sign and VARA version**, in plain text, when the call sign is set. Anyone on the network path can read it too. I didn't see 4.9.3 do this.
+- **Both update checks are optional.** VarAC's update check and VARA's "check internet for updates" option can each be turned off by the user.
 - **Your license key never went over the network**, in either version. VARA checks it on your PC.
 - **If you run VARA off-grid or on a network with no internet**, these checks simply fail. Nothing I saw needs the internet to make a contact.
 
