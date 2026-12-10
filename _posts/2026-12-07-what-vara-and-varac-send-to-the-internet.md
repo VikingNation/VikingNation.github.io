@@ -1,16 +1,16 @@
 ---
 layout: post
-title: "What do VARA and VarAC send to the internet? I captured the packets"
+title: "What do VARA and VarAC send to the internet? I captured the packets (Updated 12/10/26 @ 0200 UTC)"
 date: 2026-12-07
 categories: [hamradio, modems]
 tags: [vara, varac, wireshark, privacy, packet-capture]
-description: "I ran Wireshark on my VARA HF 4.9.2 and 4.9.3 and VarAC test bench to see what each program sends over the internet. VarAC checks for a new version at start-up, and this check can be turned off. VARA 4.9.2 reports your call sign when it changes, and both versions check for updates at start-up, a check the user can turn off. Entering a license key and making QSOs sent nothing."
+description: "I ran Wireshark on my VARA HF 4.9.2 and 4.9.3 and VarAC test bench to see what each program sends over the internet. VarAC checks for a new version at start-up, and this check can be turned off. When a client (such as VarAC) connects, it sends the MYCALL TNC command, and VARA reports the call signs given to the modem over the internet (added 12/10/26). I did not observe VARA sending anything to the internet during or after a QSO."
 image:
   path: /images/2026/what-vara-and-varac-send-to-the-internet/vara-phones-home-its-all-good.png
   alt: "El tío la Vara — a tongue-in-cheek take that the update checks observed from VARA are OK and no big deal."
 ---
 
-**BLUF:** I captured every packet my test bench sent while I started, used and set up VARA HF 4.9.2 and VarAC. **VarAC** downloads a file that contains the latest version number. It is possible to disable this update check in VarAC. **VARA** sent two kinds of messages to a server under the developer's call sign (`EA5HVK.ddns.net`): a small UDP packet with **the version and your call sign** when I changed the call sign on 4.9.2, and a short **update check** with only the version number when "check internet for updates" was on and VARA started. Like VarAC's, VARA's update check can be turned off by the user. **VARA HF 4.9.3** sent only the update check: entering my call sign and license key, and turning on 500 Hz and KISS, sent nothing. **During a connect, a QSO and a disconnect, neither program sent anything to the internet.** It does not look like there is anything to be concerned about. If community members have factual information with details, it is welcome, and I would be glad to update the post. Send it to the email address listed on this website.
+**BLUF:** I captured every packet my test bench sent while I started, used and set up VARA HF 4.9.2/4.9.3 and VarAC. **VarAC** downloads a file that contains the latest version number. It is possible to disable this update check in VarAC. **VARA** sent two kinds of messages to a server under the developer's call sign (`EA5HVK.ddns.net`): a small UDP packet with **the version and your call sign**, and a short **update check** with only the version number when "check internet for updates" was on and VARA started. Like VarAC's, VARA's update check can be turned off by the user. **Client connects to VARA:** when a client (such as VarAC) connects to VARA, VARA reports the call sign(s) over the internet. **During a QSO connect, the QSO itself and a disconnect, neither program sent anything to the internet.** It does not look like there is anything to be concerned about. If community members have factual information with details, it is welcome, and I would be glad to update the post. Send it to the email address listed on this website.
 {: .prompt-info }
 
 ## Why I looked
@@ -27,6 +27,18 @@ Someone posted online that VARA was reaching out to the internet, and it raised 
 - A small PowerShell script recorded every network connection opened by the VARA and VarAC processes, every half second. That tells you *which program* opened a connection, which the packet capture alone can't.
 
 The capture also picked up everything else on the PC: Windows, Office, Teams, my antivirus, backup and sync software. I left those out of the results below.
+
+## What VARA sends to the internet (added 12/10/26)
+
+The following diagram shows what information VARA sends to the internet, and when. It shows that when VARA loads, it checks whether there is a new software version.
+
+*VARA TNC Commands 11-01-2026 (for developers)* documents the `MYCALL` command:
+
+> `MYCALL Call1 Call2 Call3 Call4 Call5<cr>`: Set current call sign (maximum 5 call signs). Legitimate call signs include from 3 to 7 ASCII characters (A-Z, 0-9) followed by an optional `-` and an SSID of -1 to -15, -T, and -R.
+
+Client applications such as VarAC are required to send this command when they connect to the modem. When the VARA modem receives this command, it sends the call signs provided to the internet.
+
+![VARA internet traffic before, during and after a VarAC QSO: a start-up check-in to TCP port 8002, a registration report with the version and call signs to UDP port 8003 when VarAC sends MYCALL, and nothing during or after the QSO]({{ '/images/2026/what-vara-and-varac-send-to-the-internet/vara-internet-traffic-registered-modem.png' | relative_url }})
 
 ## What I found on VARA HF 4.9.2
 
@@ -56,15 +68,17 @@ I made a VARA connection between the two stations, then disconnected. **No packe
 
 ### 4. Changing the call sign: VARA reports it
 
-Next I changed one station from N0CALL to my own call, K3JSJ, which has a VARA license for high-speed mode. Within seconds, that VARA sent **one UDP packet** to `EA5HVK.ddns.net` on port 8003. The whole packet is 22 bytes of plain text:
+Next, I changed the call sign in VarAC from N0CALL to my own call, K3JSJ, which has a VARA license for high-speed mode. Within seconds, that VARA sent **one UDP packet** to `EA5HVK.ddns.net` on port 8003. The whole packet is 22 bytes of plain text:
 
 ```
 HF 4.9.2 K3JSJ K3JSJ-T
 ```
 
-That's the VARA version and two call signs. It's not encrypted, and the server didn't answer. The other VARA, still on a test call sign, sent nothing. Under N0CALL and N1CALL, neither VARA had sent anything like it.
+That's the VARA version and two call signs. It's not encrypted, and the server didn't answer. The other VARA, still on a test call sign, sent nothing.
 
 The license key wasn't in the packet. It looks like a usage report: which call signs are running which VARA version.
+
+This behavior is consistent with what is documented for a client issuing the `MYCALL` command.
 
 ### 5. Opening VARA's Setup: a license pop-up, but no network traffic
 
@@ -83,9 +97,15 @@ server -> VARA:    05 0E
 
 VARA sends its version and the band variant (HF), with five empty fields in front of them. There's no call sign this time. The 2-byte answer looks like "no update available", since neither VARA downloaded anything afterwards. The whole exchange took about a second.
 
+### 7. VARA reports the call sign when a client first connects (added 12/10/26 @ 0200 UTC)
+
+When a client program such as VarAC gives VARA its call sign (`MYCALL`), VARA appears to check the license key locally, then sends a UDP packet to port 8003 with the version and the call sign. A registered station sends its licensed calls (`HF 4.9.3 K3JSJ K3JSJ-T`). An unregistered one sends the call sign with a `*` (`HF 4.9.2 N1CALL*`). For an unregistered station, the `-T` call is not included.
+
+The `MYCALL` command is documented in *VARA TNC Commands 11-01-2026 (for developers)*.
+
 ## VARA HF 4.9.3
 
-Next I closed both copies of 4.9.2 and ran **VARA HF 4.9.3** (the 2026-11-30 update), with the capture still running.
+Next, I closed both copies of 4.9.2 and ran **VARA HF 4.9.3** (the 2026-11-30 update), with the capture still running.
 
 ### Start-up: the same update check
 
@@ -102,13 +122,19 @@ One small difference: 4.9.3 closes its end of the connection as soon as the answ
 
 ### Entering my call sign and license key: nothing
 
-I entered my call sign and my VARA license key. **No packets went out.** There was no call-sign report like the one 4.9.2 sent on UDP port 8003, and nothing else went to the VARA server. The license is checked on the PC.
+I entered my call sign and my VARA license key in the VARA Setup menu, and **no packets went out.** The license is checked on the PC.
 
 ### Turning on 500 Hz and KISS: nothing
 
 I turned on 500 Hz connections and the KISS interface. **Nothing went out.** The KISS interface is a TCP port on your own PC that other programs connect to, so it doesn't need the internet.
 
 Then I restarted VARA. It made the same 16-byte update check as before and nothing else. The settings aren't part of it.
+
+### VARA 4.9.3 reports the call sign when a client first connects (added 12/10/26 @ 0200 UTC)
+
+When a client program such as VarAC gives VARA its call sign (`MYCALL`), VARA appears to check the license key locally, then sends a UDP packet to port 8003 with the version and the call sign. A registered station sends its licensed calls (`HF 4.9.3 K3JSJ K3JSJ-T`). An unregistered one sends the call sign with a `*` (`HF 4.9.2 N1CALL*`). For an unregistered station, the `-T` call is not included.
+
+The `MYCALL` command is documented in *VARA TNC Commands 11-01-2026 (for developers)*.
 
 ### What else showed up
 
@@ -129,26 +155,33 @@ I want to be clear about the limits here. I only tried this against 4.9.3, with 
 
 | Program | When | Server | What is sent |
 |---|---|---|---|
-| VarAC | Each start-up (the user can disable it) | `varac.hopp.to`, Dropbox | Encrypted HTTPS; small requests used as part of software update checker |
+| VarAC | Each start-up (the user can disable it) | `varac.hopp.to`, Dropbox | Encrypted HTTPS; small requests used as part of the software update check |
 | VARA | Start-up | `EA5HVK.ddns.net` | DNS lookup only |
-| VARA 4.9.2 | When the call sign is set or changed | `EA5HVK.ddns.net`, UDP 8003 | Plain text: version and call signs |
-| VARA 4.9.3 | Call sign and license key entered | none | Nothing |
+| VARA 4.9.2 and 4.9.3 | When the call sign is set or changed by the client via `MYCALL` | `EA5HVK.ddns.net`, UDP 8003 | Plain text: version and call signs |
+| VARA 4.9.3 | Call sign and license key entered in VARA Setup | none | Nothing |
 | VARA 4.9.2 and 4.9.3 | Start-up, with "check for updates" on (the user can disable it) | `EA5HVK.ddns.net`, TCP 8002 | Plain text: version and band variant |
 | VARA's server (reply) | Answering the update check | `EA5HVK.ddns.net`, TCP 8002 | 2 bytes back: `04 0E` = update available, `05 0E` = nothing new (likely, not confirmed) |
 | VARA 4.9.3 | 500 Hz and KISS turned on, then restart | `EA5HVK.ddns.net`, TCP 8002 | The same update check; the settings aren't sent |
-| VarAC and VARA 4.9.2 | Connect, QSO, disconnect | none | Nothing |
+| VarAC and VARA 4.9.2 and 4.9.3 | Connect, QSO, disconnect | none | Nothing |
 
 What this means for you:
 
 - **Your QSOs don't go to the internet.** The traffic between VarAC and VARA stays on your PC, and nothing went out during a session.
-- **VARA HF 4.9.2 tells its developer your call sign and VARA version**, in plain text, when the call sign is set. Anyone on the network path can read it too. I didn't see 4.9.3 do this.
+- **VARA HF 4.9.2 and 4.9.3 tell their developer your call sign and VARA version**, in plain text, when a client app connecting to VARA sets the call sign with the `MYCALL` command. Anyone on the network path can read it too.
 - **Both update checks are optional.** VarAC's update check and VARA's "check internet for updates" option can each be turned off by the user.
 - **Your license key never went over the network**, in either version. VARA checks it on your PC.
 - **If you run VARA off-grid or on a network with no internet**, these checks simply fail. Nothing I saw needs the internet to make a contact.
 
-I only tested what I could see on the wire. I don't know what VARA or VarAC do with the information on the server side, or what other conditions might make them send something else.
+I only tested what I could see on the wire. I don't know what VARA does with the information on the server side, or what other conditions might make it send something else.
 
 **A note on method:** Everything in this post came from treating the VARA executable as a black box — watching the packets it sent and received, and watching how it reacted to a server I controlled. **No reverse engineering of the VARA executable was done:** I did not disassemble, decompile, patch or modify it, and none of the findings here come from inspecting its code.
 {: .prompt-info }
+
+## Change log
+12/10/26 @ 0200 UTC: Updated to describe what VARA does when a client application connects. Added a swim-lane diagram showing what VARA sends to the internet.
+
+## References
+
+VARA TNC Commands 11-01-2026 (for developers) <https://mega.nz/file/SaRFmISC#A8wDxP293ggkHjngqkA6xED07c9R6fNBpQebv6TEg5E>
 
 Jason, K3JSJ
