@@ -68,6 +68,7 @@ See `_modems/mercury.md` for a complete example.
 | `card.band` / `card.licence` / `card.status` / `card.platform` | `HF` / `GPL-3.0` / `Shipping` / `Linux · Win · Pi · iOS` | Long-form values for the card's stat table |
 | `board.by` / `board.licence` / `board.band` / `board.on_air` / `board.host` / `board.status` | `Rhizomatica` / … | Short-form values for the landing-page table (these differ slightly from the card, as in the post) |
 | `talks_vara`   | `false`                                      | Bold the "On-air talks to" cell when true |
+| `in_part2_post` | `false` | Optional. Set to `false` for modems added after the Part 2 post, to hide the "first published in" line on the page |
 | `created`      | `"2023-06-22"`                              | First release in the source repository (earliest GitHub release; first commit if there are no releases). Shown in the board's Created column. Use `""` if unknown; the board shows "—" |
 | `created_source` | `"GitHub repo Rhizomatica/mercury created"` | Where the created date came from (not displayed) |
 | `created_from_source` | `true` | Optional. Adds `**` after the date on the board, with a footnote saying the date came from source-code file dates |
@@ -105,6 +106,11 @@ The **body** of each file holds the four characteristic bullets (**On-air**,
 | 10 | SBP · SPEEDBIRD | `speedbird`   | `speedbird`   |
 | 11 | MODEM73     | `modem73`         | `modem73`     |
 | 12 | oso-modem   | `oso-modem`       | `oso-modem`   |
+| 13 | BinModem    | `binmodem`        | `binmodem`    |
+| 14 | open-hf-2800 | `open-hf-2800`   | `open-hf-2800`|
+| 15 | Signum      | `signum`          | `signum`      |
+
+Modems 13 to 15 were added on 2026-12-11, after the Part 2 post.
 
 Example: `https://k3jsj.net/modems/mercury/`
 

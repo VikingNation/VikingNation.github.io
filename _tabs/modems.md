@@ -77,4 +77,5 @@ The modem scene is moving fast, and the board is only as good as the information
 ## Updates
 {: #updates }
 
+- **2026-12-11:** Added three modems: [BinModem]({{ '/modems/binmodem/' | relative_url }}) (a dial-up softmodem for phone lines, not radio), [open-hf-2800]({{ '/modems/open-hf-2800/' | relative_url }}) (NT7S's open 2.8 kHz HF modem, in beta) and [Signum]({{ '/modems/signum/' | relative_url }}) (a software P1/P2/P3 modem that works with PACTOR Winlink gateways).
 - **2026-12-06:** Added a Created column with first-release dates, source code links on every modem page, and the Community Testing section; SPEEDBIRD now shows VARA HF + SBP on air.

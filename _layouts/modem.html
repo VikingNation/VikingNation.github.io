@@ -103,7 +103,7 @@ layout: default
       <p>No posts tagged <code>{{ page.tag }}</code> yet.</p>
     {% endif %}
 
-    {% if source_post %}
+    {% if source_post and page.in_part2_post != false %}
       <p class="text-muted">
         This modem was first published in
         <a href="{{ source_post.url | relative_url }}">{{ source_post.title }}</a>.
