@@ -6,6 +6,9 @@ title: Software
 
 The following are links to software I have created that are related to amateur radio:
 
+[Modem Multiplexer]({{ site.baseurl }}/software/modem-multiplexer)
+- Lets VarAC use VARA, Mercury and Data2G at once on one radio, like an RMS Trimode gateway (beta available)
+
 [Superstation]({{ site.baseurl }}/software/superstation)
 - Superstation is an extension to VarAC that allows you to build your virtual ham radio station while making contacts with operators around the world
 

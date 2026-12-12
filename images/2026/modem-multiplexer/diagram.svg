@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-labelledby="t d">
+  <title id="t">How the Modem Multiplexer connects VarAC to several modems</title>
+  <desc id="d">VarAC talks to the Modem Multiplexer as if it were VARA. The multiplexer, which also serves a status page in the browser, connects to VARA, Mercury and Data2G, each on its own ports, all sharing the same radio audio.</desc>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d4da; }
+    .box { stroke-width: 2; rx: 10; }
+    .varac { fill: #eef4fc; stroke: #2f6fbf; }
+    .mux { fill: #fdf1e8; stroke: #b4410f; }
+    .modem { fill: #eef7ef; stroke: #3c8a4a; }
+    .radio { fill: #f3f3f1; stroke: #8a8a85; }
+    .name { font: 600 20px "Segoe UI", system-ui, sans-serif; fill: #1d1d1b; text-anchor: middle; }
+    .note { font: 14px "Segoe UI", system-ui, sans-serif; fill: #4a4a46; text-anchor: middle; }
+    .line { stroke: #6b6b66; stroke-width: 2; fill: none; }
+    .dash { stroke: #8a8a85; stroke-width: 2; stroke-dasharray: 6 5; fill: none; }
+  </style>
+  <rect class="bg" x="1" y="1" width="758" height="418" rx="12"/>
+
+  <!-- VarAC -->
+  <rect class="box varac" x="250" y="24" width="260" height="70"/>
+  <text class="name" x="380" y="56">VarAC</text>
+  <text class="note" x="380" y="80">talks to the multiplexer as if it were VARA</text>
+
+  <line class="line" x1="380" y1="94" x2="380" y2="134"/>
+
+  <!-- Multiplexer -->
+  <rect class="box mux" x="200" y="134" width="360" height="80"/>
+  <text class="name" x="380" y="168">Modem Multiplexer</text>
+  <text class="note" x="380" y="194">Trimode listening · fix-ups · status page in your browser</text>
+
+  <!-- to the modems -->
+  <path class="line" d="M380 214 V244 M140 244 H620 M140 244 V274 M380 244 V274 M620 244 V274"/>
+
+  <rect class="box modem" x="50" y="274" width="180" height="62"/>
+  <text class="name" x="140" y="304">VARA</text>
+  <text class="note" x="140" y="325">HF or FM</text>
+
+  <rect class="box modem" x="290" y="274" width="180" height="62"/>
+  <text class="name" x="380" y="304">Mercury</text>
+  <text class="note" x="380" y="325">HF</text>
+
+  <rect class="box modem" x="530" y="274" width="180" height="62"/>
+  <text class="name" x="620" y="304">Data2G</text>
+  <text class="note" x="620" y="325">HF</text>
+
+  <!-- shared radio audio -->
+  <path class="dash" d="M140 336 V362 M380 336 V362 M620 336 V362 M140 362 H620"/>
+  <rect class="box radio" x="270" y="372" width="220" height="34"/>
+  <text class="note" x="380" y="394" style="font-weight:600;fill:#1d1d1b">one radio, shared audio</text>
+</svg>
