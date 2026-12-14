@@ -4,8 +4,9 @@ title: Modem Multiplexer
 permalink: /software/modem-multiplexer
 ---
 
-> **Beta available:** [Modem Multiplexer v0.1.0-beta1](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta1) can be downloaded now
-> ([details below](#download)). The source code is on GitHub at
+> **Beta available:** [Modem Multiplexer v0.1.0-beta2](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta2) can be downloaded now
+> ([details below](#download)). Beta 2 fixes a bug that cleared Data2G's sound devices
+> each time the multiplexer started it ([what changed](#whats-new-in-beta-2)). The source code is on GitHub at
 > [github.com/VikingNation/modem-multiplexer-public](https://github.com/VikingNation/modem-multiplexer-public).
 >
 > **DISCLAIMER:** The Modem Multiplexer is experimental software under active
@@ -123,14 +124,39 @@ The full list is in section 10 of the user guide.
 
 ## Download
 
-**Version 0.1.0-beta1** (December 2026) - [release notes](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta1)
+**Version 0.1.0-beta2** (December 2026) - [release notes](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta2)
 
-[modem-mux-0.1.0-beta1.zip](https://github.com/VikingNation/modem-multiplexer-public/releases/download/v0.1.0-beta1/modem-mux-0.1.0-beta1.zip) sha256:<code>796fa06fb10f8fd30d454fc6fbeec18a602fd87d6f77a40942d3c7ddd631c313</code>
+[modem-mux-0.1.0-beta2.zip](https://github.com/VikingNation/modem-multiplexer-public/releases/download/v0.1.0-beta2/modem-mux-0.1.0-beta2.zip) sha256:<code>5ec9349a33ad8f0fb498af7fa7ad2abc9544e240ae05af666c93749259aed5ae</code>
 
-[modem-mux-0.1.0-beta1.zip.sig](https://github.com/VikingNation/modem-multiplexer-public/releases/download/v0.1.0-beta1/modem-mux-0.1.0-beta1.zip.sig)
+[modem-mux-0.1.0-beta2.zip.sig](https://github.com/VikingNation/modem-multiplexer-public/releases/download/v0.1.0-beta2/modem-mux-0.1.0-beta2.zip.sig)
 
 Unzip it into a folder of its own and run `Start-Mux.bat`: the setup wizard opens in your
-browser. The PDF user guide is in the zip.
+browser. The PDF user guide is in the zip. To upgrade from beta 1, replace the beta 1
+files with these: your `mux.toml` and the modems' settings files are not in the zip and
+are left as they are.
+
+### What's new in beta 2
+
+Beta 2 fixes one bug from beta 1
+([issue #1](https://github.com/VikingNation/modem-multiplexer-public/issues/1)):
+
+- **Bug fixed: Data2G's sound devices were cleared at every start.** In beta 1, each
+  time the multiplexer (or `Start-Data2G.bat`) started Data2G, it took the input and
+  output sound devices out of Data2G's settings file, so you had to pick them again in
+  the Data2G window every time. This was a workaround, used during development, for
+  Data2G hanging at start-up with a VB-Audio loopback cable, and it should not have
+  been left on in the release. Data2G now keeps the sound devices you pick.
+- **New setting, `clear_sound_devices`** (off by default). If Data2G hangs at start-up
+  on a saved sound device, you can turn the old behaviour back on for that modem: set
+  `clear_sound_devices = true` on the Data2G modem in your configuration, or tick
+  **Clear sound devices before start** on the configuration page. `Start-Data2G.bat`
+  follows the same setting.
+
+If you relied on the devices being cleared in beta 1, for example with a VB-Audio
+loopback cable, set `clear_sound_devices = true` after upgrading.
+
+Beta 1 is still available from its
+[release page](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta1).
 
 🎬 **Watch the install and demo video** (see [Videos](#videos)).
 
@@ -143,10 +169,10 @@ fingerprint `821A C544 6D1B 881F 285D 2FF6 A651 48C1 5EA5 530E`. With GnuPG
 
 ```
 gpg --keyserver keyserver.ubuntu.com --recv-keys 821AC5446D1B881F285D2FF6A65148C15EA5530E
-gpg --verify modem-mux-0.1.0-beta1.zip.sig modem-mux-0.1.0-beta1.zip
+gpg --verify modem-mux-0.1.0-beta2.zip.sig modem-mux-0.1.0-beta2.zip
 ```
 
-In PowerShell, `Get-FileHash modem-mux-0.1.0-beta1.zip` shows the SHA-256 to compare with
+In PowerShell, `Get-FileHash modem-mux-0.1.0-beta2.zip` shows the SHA-256 to compare with
 the one above.
 
 ### Source code and problem reports

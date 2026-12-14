@@ -2,6 +2,7 @@
 layout: post
 title: "Release: Modem Multiplexer v0.1.0-beta1 - VARA, Mercury and Data2G at once in VarAC"
 date: 2026-12-12
+last_modified_at: 2026-12-14
 categories: [software]
 tags: [software, varac, vara, mercury, data2g, modems, trimode, modem-multiplexer]
 description: "The first beta of the Modem Multiplexer is out. It lets VarAC use VARA, Mercury and Data2G at the same time on one radio, the way an RMS Trimode gateway does: every modem listens, the one that hears a call answers it, and your own calls go out on the modem you pick."
@@ -9,6 +10,15 @@ image:
   path: /images/2026/modem-multiplexer/youtube-bumper.png
   alt: "\"Modem Multiplexer - Add more modems!\" title card over the VarAC window, with a diagram of VarAC talking to the Modem Multiplexer, which drives VARA, Mercury and Data2G on one radio with shared audio."
 ---
+
+> **Update, December 14, 2026: beta 2 is out.**
+> [Modem Multiplexer v0.1.0-beta2](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta2)
+> fixes a bug in beta 1: each time the multiplexer started Data2G, it cleared Data2G's
+> sound devices, so you had to pick them again every time. Data2G now keeps the devices you
+> pick. The download links below are for beta 2. See
+> [what's new in beta 2]({{ '/software/modem-multiplexer' | relative_url }}#whats-new-in-beta-2)
+> for details.
+{: .prompt-info }
 
 I'm pleased to announce the first beta release of the **Modem Multiplexer, v0.1.0-beta1**.
 It lets [VarAC](https://www.varac-hamradio.com/) use several modems **at the same time, on
@@ -20,10 +30,10 @@ one radio**:
 See the [Modem Multiplexer page]({{ '/software/modem-multiplexer' | relative_url }}) for full
 details, the download, and how to check it.
 
-👇 **Download the beta here:**
-**[modem-mux-0.1.0-beta1.zip](https://github.com/VikingNation/modem-multiplexer-public/releases/download/v0.1.0-beta1/modem-mux-0.1.0-beta1.zip)**
-([signature](https://github.com/VikingNation/modem-multiplexer-public/releases/download/v0.1.0-beta1/modem-mux-0.1.0-beta1.zip.sig),
-[release notes](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta1),
+👇 **Download the latest beta (v0.1.0-beta2) here:**
+**[modem-mux-0.1.0-beta2.zip](https://github.com/VikingNation/modem-multiplexer-public/releases/download/v0.1.0-beta2/modem-mux-0.1.0-beta2.zip)**
+([signature](https://github.com/VikingNation/modem-multiplexer-public/releases/download/v0.1.0-beta2/modem-mux-0.1.0-beta2.zip.sig),
+[release notes](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta2),
 [source code](https://github.com/VikingNation/modem-multiplexer-public))
 
 ---
