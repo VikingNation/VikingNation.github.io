@@ -152,6 +152,11 @@ Beta 2 fixes one bug from beta 1
   **Clear sound devices before start** on the configuration page. `Start-Data2G.bat`
   follows the same setting.
 
+**Upgrading from beta 1:** you don't need to change your `mux.toml`. With no
+`clear_sound_devices` line, the sound devices are kept. Beta 1 already took them out of
+Data2G's settings file the last time it started Data2G, so **pick your sound devices in
+the Data2G window one last time** after upgrading. From then on, Data2G keeps them.
+
 If you relied on the devices being cleared in beta 1, for example with a VB-Audio
 loopback cable, set `clear_sound_devices = true` after upgrading.
 
