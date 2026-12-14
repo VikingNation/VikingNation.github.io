@@ -132,7 +132,7 @@ The full list is in section 10 of the user guide.
 Unzip it into a folder of its own and run `Start-Mux.bat`: the setup wizard opens in your
 browser. The PDF user guide is in the zip.
 
-🎬 **An install and demo video is coming soon** (see [Videos](#videos)).
+🎬 **Watch the install and demo video** (see [Videos](#videos)).
 
 ### Verify the download
 
@@ -161,8 +161,12 @@ log (section 11 of the user guide says what to include).
 
 ## Videos
 
-**Coming soon:** an install and demo video, walking through installing the Modem
-Multiplexer, the setup wizard, and QSOs on more than one modem. It will be posted here.
+An install and demo video, walking through installing the Modem Multiplexer, the setup
+wizard, and QSOs on more than one modem.
+
+{% include embed/youtube.html id='eWGSBHNUgmQ' %}
+
+<a href="https://youtu.be/eWGSBHNUgmQ" target="_blank" rel="noopener noreferrer">Watch on YouTube: Modem Multiplexer install and demo</a>
 
 ---
 

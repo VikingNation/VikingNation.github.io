@@ -6,8 +6,8 @@ categories: [software]
 tags: [software, varac, vara, mercury, data2g, modems, trimode, modem-multiplexer]
 description: "The first beta of the Modem Multiplexer is out. It lets VarAC use VARA, Mercury and Data2G at the same time on one radio, the way an RMS Trimode gateway does: every modem listens, the one that hears a call answers it, and your own calls go out on the modem you pick."
 image:
-  path: /images/2026/modem-multiplexer/status-page.png
-  alt: "The Modem Multiplexer status page, showing two test stations, each with VARA and Data2G listening and Data2G picked as the transmit modem."
+  path: /images/2026/modem-multiplexer/youtube-bumper.png
+  alt: "\"Modem Multiplexer - Add more modems!\" title card over the VarAC window, with a diagram of VarAC talking to the Modem Multiplexer, which drives VARA, Mercury and Data2G on one radio with shared audio."
 ---
 
 I'm pleased to announce the first beta release of the **Modem Multiplexer, v0.1.0-beta1**.
@@ -105,9 +105,12 @@ The full list is in the user guide that comes in the zip.
 You'll need Windows 10 or 11, VarAC with radio control through FLRIG, and at least one of VARA
 HF or FM, Mercury or Data2G.
 
-🎬 **An install and demo video is coming soon.** It will walk through installing the
-Modem Multiplexer, the setup wizard, and QSOs on more than one modem. I'll post it here and on
-the [Modem Multiplexer page]({{ '/software/modem-multiplexer' | relative_url }}) when it's ready.
+🎬 **Watch the install and demo video.** It walks through installing the Modem Multiplexer,
+the setup wizard, and QSOs on more than one modem.
+
+{% include embed/youtube.html id='eWGSBHNUgmQ' %}
+
+<a href="https://youtu.be/eWGSBHNUgmQ" target="_blank" rel="noopener noreferrer">Watch on YouTube: Modem Multiplexer install and demo</a>
 
 ---
 
