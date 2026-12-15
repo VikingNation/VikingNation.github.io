@@ -109,8 +109,11 @@ The **body** of each file holds the four characteristic bullets (**On-air**,
 | 13 | BinModem    | `binmodem`        | `binmodem`    |
 | 14 | open-hf-2800 | `open-hf-2800`   | `open-hf-2800`|
 | 15 | Signum      | `signum`          | `signum`      |
+| 16 | hfmodem     | `hfmodem`         | `hfmodem`     |
+| 17 | ARDOP       | `ardop`           | `ardop`       |
+| 18 | ARDOP Burst Mode | `ardop-burst` | `ardop-burst` |
 
-Modems 13 to 15 were added on 2026-12-11, after the Part 2 post.
+Modems 13 to 15 were added on 2026-12-11 and 16 to 18 on 2026-12-14, after the Part 2 post.
 
 Example: `https://k3jsj.net/modems/mercury/`
 
