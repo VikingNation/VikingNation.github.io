@@ -48,26 +48,29 @@ Chris Steinhardt, President, ARSFI, in the
 
 ---
 
-## Modem Multiplexer Frequency Plan
+## Proposed Modem Multiplexer Frequency Plan
 
-To give testers a common place to meet, I put together a frequency plan for 40 m and
-20 m. It provides **three slots for 500 Hz modems** (-1, CF and +1) and **two slots for
+To give testers a common place to meet, I'm **proposing** a frequency plan for 40 m and
+20 m. It's a proposal, not a settled plan, and I'd like your input: please email comments
+to **[k3jsj@arrl.net](mailto:k3jsj@arrl.net)**. The proposal provides **three slots for 500 Hz modems** (-1, CF and +1) and **two slots for
 wide band modems** (W1 and W2, up to 2800 Hz). The center slot's dial frequency is
 7.114.350 on 40 m and 14.114.350 on 20 m, and there is 250 Hz of clear space between
 the edges of every slot.
 
-The plan sits above the VarAC frequency band and below the SafecomLink PACTOR band, so
-tests stay out of the way of regular VarAC traffic and of SafecomLink stations.
+The proposed slots sit above the VarAC frequency band and below the SafecomLink PACTOR
+band, to keep tests out of the way of regular VarAC traffic and of SafecomLink stations.
 
-![Modem Multiplexer frequency plan: VarAC, then W1 (up to 2.8 kHz), the -1, CF and +1 slots, W2 (up to 2.8 kHz), then SafecomLink, from 7.112 to 7.120 MHz on 40 m and 14.112 to 14.120 MHz on 20 m]({{ site.baseurl }}/images/2026/modem-multiplexer/modem-mux-frequency-plan.png)
+![Proposed Modem Multiplexer frequency plan: VarAC, then W1 (up to 2.8 kHz), the -1, CF and +1 slots, W2 (up to 2.8 kHz), then SafecomLink, from 7.112 to 7.120 MHz on 40 m and 14.112 to 14.120 MHz on 20 m]({{ site.baseurl }}/images/2026/modem-multiplexer/modem-mux-frequency-plan.png)
 
-Figure 1 - The Modem Multiplexer frequency plan for 40 m and 20 m. The bars show the
+Figure 1 - The proposed Modem Multiplexer frequency plan for 40 m and 20 m. The bars show the
 occupied signal.
 
-You can download the plan as a text file,
+To try the proposal, you can download it as a text file,
 [modem-mux-frequency-plan.txt]({{ site.baseurl }}/downloads/modem-multiplexer/modem-mux-frequency-plan.txt){: download="modem-mux-frequency-plan.txt"},
 and add it to the frequency drop-down list in VarAC or SafecomLink, so each slot can be
-picked by name.
+picked by name. The
+[blog post]({% post_url 2026-12-18-modem-multiplexer-frequency-plan %}) has the full
+slot table.
 
 ---
 
