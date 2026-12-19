@@ -52,8 +52,6 @@ The order of the modems in this list is not a ranking.
   </tbody>
 </table>
 
-\* VardeFM's shipped 0.3.2 is GPL-3.0-or-later. Dual MIT/Apache licensing is only on the unreleased master branch.
-
 \*\* Created date taken from the file dates in the project's source code.
 
 \*\*\* Created date is the date the project's website domain was registered. The project publishes no release history, so this is the earliest public date available.
@@ -77,6 +75,7 @@ The modem scene is moving fast, and the board is only as good as the information
 ## Updates
 {: #updates }
 
+- **2026-12-18:** Updated seven modems for new releases. **[Mercury]({{ '/modems/mercury/' | relative_url }}) broke on-air compatibility twice**: 1.9.27 refuses 1.9.26 and older, and 1.9.28 refuses 1.9.21 to 1.9.27, so upgrade every station together. [Data2G]({{ '/modems/data2g/' | relative_url }}) 1.0 betas can't talk to 0.x (final 1.0.0 due 27 Dec). [Aether HF]({{ '/modems/aether-hf/' | relative_url }}) now runs FM in beta. [VardeFM]({{ '/modems/vardefm/' | relative_url }}) 0.3.3 is MIT OR Apache-2.0. [MODEM73]({{ '/modems/modem73/' | relative_url }}) is at v2.5.0, and new versions for [Signum]({{ '/modems/signum/' | relative_url }}), [open-hf-2800]({{ '/modems/open-hf-2800/' | relative_url }}) and [BinModem]({{ '/modems/binmodem/' | relative_url }}).
 - **2026-12-14:** Added three modems: [hfmodem]({{ '/modems/hfmodem/' | relative_url }}) (W9SSJ's open PACTOR, VARA and ARDOP modems in one station, a developer prerelease), [ARDOP]({{ '/modems/ardop/' | relative_url }}) (Winlink's open protocol, now with ARSFI's cross-platform ARDOP_CPP in beta) and [ARDOP Burst Mode]({{ '/modems/ardop-burst/' | relative_url }}) (W4PHS's new OFDM/LDPC link inside ARDOP, in field test).
 - **2026-12-11:** Added three modems: [BinModem]({{ '/modems/binmodem/' | relative_url }}) (a dial-up softmodem for phone lines, not radio), [open-hf-2800]({{ '/modems/open-hf-2800/' | relative_url }}) (NT7S's open 2.8 kHz HF modem, in beta) and [Signum]({{ '/modems/signum/' | relative_url }}) (a software P1/P2/P3 modem that works with PACTOR Winlink gateways).
 - **2026-12-06:** Added a Created column with first-release dates, source code links on every modem page, and the Community Testing section; SPEEDBIRD now shows VARA HF + SBP on air.

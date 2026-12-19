@@ -5,16 +5,16 @@ team: "RFnexus"
 description: "An open software modem for any radio with 2,400 Hz of bandwidth. It decodes three families at once: OFDM for speed, ROBUST for fading HF and MFSK for weak signals."
 card:
   band: "HF / VHF / UHF"
-  licence: "Open source"
-  status: "Shipping · v2.4.2"
+  licence: "Unlicense (public domain)"
+  status: "Shipping · v2.5.0"
   platform: "Linux · Win · Mac · Pi · Android"
 board:
   by: "RFnexus"
-  licence: "Open source"
+  licence: "Unlicense"
   band: "HF / VHF / UHF"
   on_air: "MODEM73 only"
   host: "KISS"
-  status: "Shipping · v2.4.2"
+  status: "Shipping · v2.5.0"
 talks_vara: false
 created: "2026-05-06"
 created_source: "First GitHub release: v1.0.0-dev, RFnexus/modem73, 2026-05-06. Repo created 2026-01-03."
@@ -30,8 +30,10 @@ tag: "modem73"
 links:
   - name: "modem73.app"
     url: "https://modem73.app"
-last_updated: 2026-12-05
+last_updated: 2026-12-18
 changelog:
+  - date: 2026-12-18
+    note: "Status updated to v2.5.0 (released 2 Nov 2026; the card had v2.4.2). Licence shown as the Unlicense."
   - date: 2026-12-05
     note: "Added from BIG BOARD Part 2."
 ---
@@ -39,4 +41,4 @@ changelog:
 - **On-air:** MODEM73 only. Its own waveform, not VARA on RF. SSB, AM and FM are all supported, with no flat-audio mod needed.
 - **Host:** **KISS, not VARA host.** KISS over TCP 8001 plus a JSON control port on 8073. APRS clients, packet BBS, HamIRC and Reticulum drive it.
 - **Strength:** OFDM from about 790 bit/s to over 17 kbit/s in 2,400 Hz (BPSK to QAM4096). ROBUST runs 149 to 1,150 bit/s for NVIS and fading paths. The receiver hears all three families at once. KM6LYW's Pi demos ran QAM16 at 3.6 kbit/s on air.
-- **Watch-out:** The KISS plug is different from the VARA 8300/8301 plug most other modems use, so Winlink use is via packet/KISS. All stations must run the same version for the newest features. The Windows build is a separate, experimental fork.
+- **Watch-out:** The KISS plug is different from the VARA 8300/8301 plug most other modems use, so Winlink use is via packet/KISS. All stations must run the same version for the newest features. The Windows build is a separate, experimental fork. v2.5.0 (2 Nov 2026) added networked audio (`-d tcp:HOST:PORT`), attaching the TUI to a headless instance, AUTO framing for apps that don't use the control port, and CSMA tweaks for faster turnarounds; the developer calls it a step towards an integrated ARQ system.
