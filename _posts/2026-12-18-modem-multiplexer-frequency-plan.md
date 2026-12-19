@@ -1,0 +1,87 @@
+---
+layout: post
+title: "A frequency plan for Modem Multiplexer testing on 40 m and 20 m"
+date: 2026-12-18
+categories: [software]
+tags: [software, varac, modems, modem-multiplexer, frequencies]
+description: "A shared frequency plan for testing new modems with the Modem Multiplexer: three 500 Hz slots and two wide band slots (up to 2800 Hz) on 40 m and 20 m, above the VarAC band and below the SafecomLink PACTOR band. Download it and add it to VarAC or SafecomLink."
+image:
+  path: /images/2026/modem-multiplexer/modem-mux-frequency-plan.png
+  alt: "Modem Multiplexer frequency plan: VarAC, then W1 (up to 2.8 kHz), the -1, CF and +1 slots, W2 (up to 2.8 kHz), then SafecomLink, from 7.112 to 7.120 MHz on 40 m and 14.112 to 14.120 MHz on 20 m."
+---
+
+Testing a new modem takes two stations on the same frequency at the same time. To make
+that easier, I put together a **frequency plan for
+[Modem Multiplexer]({{ '/software/modem-multiplexer' | relative_url }}) testing** on
+40 m and 20 m, so testers have a common place to meet.
+
+👇 **Download the plan here:**
+**[modem-mux-frequency-plan.txt]({{ site.baseurl }}/downloads/modem-multiplexer/modem-mux-frequency-plan.txt){: download="modem-mux-frequency-plan.txt"}**
+
+## Five slots on each band
+
+The plan gives you:
+
+- **Three slots for 500 Hz modems:** -1, CF (the center slot) and +1, 750 Hz apart.
+- **Two slots for wide band modems:** W1 and W2, each up to 2800 Hz wide.
+
+There is 250 Hz of clear space between the edges of every slot, so stations in
+neighbouring slots don't step on each other.
+
+![Modem Multiplexer frequency plan: VarAC, then W1 (up to 2.8 kHz), the -1, CF and +1 slots, W2 (up to 2.8 kHz), then SafecomLink, from 7.112 to 7.120 MHz on 40 m and 14.112 to 14.120 MHz on 20 m]({{ site.baseurl }}/images/2026/modem-multiplexer/modem-mux-frequency-plan.png)
+
+Figure 1 - The Modem Multiplexer frequency plan. The bars show the occupied signal.
+
+## Where it sits
+
+The plan sits **above the VarAC frequency band and below the SafecomLink PACTOR band**.
+Tests stay out of the way of regular VarAC traffic and of SafecomLink stations, and well
+away from the 40 m Winlink RMS gateway and ACDS sub-band at 7.100 to 7.105 MHz.
+
+## The slots
+
+Set your radio to the **dial frequency** in USB. The **center frequency** is where the
+middle of the signal lands, with the modem's audio centered at 1500 Hz.
+
+### 20 m
+
+| Slot | Width | Dial frequency (USB) | Center frequency |
+|------|-------|---------------------:|-----------------:|
+| W1 | up to 2800 Hz | 14.111.700 | 14.113.200 |
+| -1 | 500 Hz | 14.113.600 | 14.115.100 |
+| CF | 500 Hz | 14.114.350 | 14.115.850 |
+| +1 | 500 Hz | 14.115.100 | 14.116.600 |
+| W2 | up to 2800 Hz | 14.117.000 | 14.118.500 |
+
+### 40 m
+
+| Slot | Width | Dial frequency (USB) | Center frequency |
+|------|-------|---------------------:|-----------------:|
+| W1 | up to 2800 Hz | 7.111.700 | 7.113.200 |
+| -1 | 500 Hz | 7.113.600 | 7.115.100 |
+| CF | 500 Hz | 7.114.350 | 7.115.850 |
+| +1 | 500 Hz | 7.115.100 | 7.116.600 |
+| W2 | up to 2800 Hz | 7.117.000 | 7.118.500 |
+
+## Add it to VarAC or SafecomLink
+
+You can download
+[modem-mux-frequency-plan.txt]({{ site.baseurl }}/downloads/modem-multiplexer/modem-mux-frequency-plan.txt){: download="modem-mux-frequency-plan.txt"}
+and add it to the frequency drop-down list in VarAC or SafecomLink. Each slot then shows
+up by name, such as "20m - MUX Slot CF", so you and the station you're testing with can
+pick the same one.
+
+## Please test responsibly
+
+Please keep testing experimental modems **peer-to-peer**, with another operator present
+as control operator, as the ARSFI has asked. The
+[Modem Multiplexer page]({{ '/software/modem-multiplexer' | relative_url }}#testing-experimental-modems-on-the-air)
+has their full request.
+
+If you have ideas for the plan, or something doesn't work, please open an
+[issue on GitHub](https://github.com/VikingNation/modem-multiplexer-public/issues) or use my
+[support request form](https://docs.google.com/forms/d/e/1FAIpQLSdbSc06EE1WUObzECayfRRte3q-nRSqi2uRIJt0SdEFJI0T0g/viewform?usp=publish-editor).
+
+73,
+
+Jason, K3JSJ
