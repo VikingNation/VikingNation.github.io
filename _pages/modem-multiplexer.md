@@ -48,6 +48,29 @@ Chris Steinhardt, President, ARSFI, in the
 
 ---
 
+## Modem Multiplexer Frequency Plan
+
+To give testers a common place to meet, I put together a frequency plan for 40 m and
+20 m. It provides **three slots for 500 Hz modems** (-1, CF and +1) and **two slots for
+wide band modems** (W1 and W2, up to 2800 Hz). The center slot's dial frequency is
+7.114.350 on 40 m and 14.114.350 on 20 m, and there is 250 Hz of clear space between
+the edges of every slot.
+
+The plan sits above the VarAC frequency band and below the SafecomLink PACTOR band, so
+tests stay out of the way of regular VarAC traffic and of SafecomLink stations.
+
+![Modem Multiplexer frequency plan: VarAC, then W1 (up to 2.8 kHz), the -1, CF and +1 slots, W2 (up to 2.8 kHz), then SafecomLink, from 7.112 to 7.120 MHz on 40 m and 14.112 to 14.120 MHz on 20 m]({{ site.baseurl }}/images/2026/modem-multiplexer/modem-mux-frequency-plan.png)
+
+Figure 1 - The Modem Multiplexer frequency plan for 40 m and 20 m. The bars show the
+occupied signal.
+
+You can download the plan as a text file,
+[modem-mux-frequency-plan.txt]({{ site.baseurl }}/downloads/modem-multiplexer/modem-mux-frequency-plan.txt){: download="modem-mux-frequency-plan.txt"},
+and add it to the frequency drop-down list in VarAC or SafecomLink, so each slot can be
+picked by name.
+
+---
+
 ## Features
 
 - **Trimode listening:** all your modems listen at the same time; the one that hears a
@@ -67,7 +90,7 @@ Chris Steinhardt, President, ARSFI, in the
 
 ![Modem Multiplexer status page]({{ site.baseurl }}/images/2026/modem-multiplexer/status-page.png)
 
-Figure 1 - The status page with two test stations on one PC, each with VARA and Data2G
+Figure 2 - The status page with two test stations on one PC, each with VARA and Data2G
 listening, and Data2G picked as the transmit modem.
 
 ---
