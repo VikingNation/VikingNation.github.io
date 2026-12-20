@@ -6,8 +6,8 @@ categories: [software]
 tags: [software, varac, data2g, modems, modem-multiplexer]
 description: "Beta 2 of the Modem Multiplexer fixes a bug in beta 1 that cleared Data2G's sound devices every time the multiplexer started it. Data2G now keeps the devices you pick, and the old behaviour is a setting you can turn on if you need it."
 image:
-  path: /images/2026/modem-multiplexer/youtube-bumper.png
-  alt: "\"Modem Multiplexer - Add more modems!\" title card over the VarAC window, with a diagram of VarAC talking to the Modem Multiplexer, which drives VARA, Mercury and Data2G on one radio with shared audio."
+  path: /images/2026/modem-multiplexer/modem-mux-beta2-card.png
+  alt: "\"Modem Multiplexer - Add more modems! v0.1.0-beta2\" title card over the VarAC window, with a diagram of VarAC talking to the Modem Multiplexer, which drives VARA, Mercury and Data2G on one radio with shared audio."
 ---
 
 **Modem Multiplexer v0.1.0-beta2** is out. It fixes one bug from

@@ -7,8 +7,8 @@ categories: [software]
 tags: [software, varac, vara, mercury, data2g, modems, trimode, modem-multiplexer]
 description: "The first beta of the Modem Multiplexer is out. It lets VarAC use VARA, Mercury and Data2G at the same time on one radio, the way an RMS Trimode gateway does: every modem listens, the one that hears a call answers it, and your own calls go out on the modem you pick."
 image:
-  path: /images/2026/modem-multiplexer/youtube-bumper.png
-  alt: "\"Modem Multiplexer - Add more modems!\" title card over the VarAC window, with a diagram of VarAC talking to the Modem Multiplexer, which drives VARA, Mercury and Data2G on one radio with shared audio."
+  path: /images/2026/modem-multiplexer/modem-mux-beta1-card.png
+  alt: "\"Modem Multiplexer - Add more modems! v0.1.0-beta1\" title card over the VarAC window, with a diagram of VarAC talking to the Modem Multiplexer, which drives VARA, Mercury and Data2G on one radio with shared audio."
 ---
 
 > **Update, December 14, 2026: beta 2 is out.**
