@@ -10,6 +10,10 @@ image:
   alt: "Proposed Modem Multiplexer frequency plan: VarAC, then W1 (up to 2.8 kHz), the -1, CF and +1 slots, W2 (up to 2.8 kHz), then SafecomLink, from 7.112 to 7.120 MHz on 40 m and 14.112 to 14.120 MHz on 20 m."
 ---
 
+> **Update, December 20, 2026:** this plan has been replaced. See the
+> [updated band plan for Modem Multiplexer testing]({% post_url 2026-12-20-modem-multiplexer-band-plan-update %}).
+> The slots below are kept for reference only.
+
 Testing a new modem takes two stations on the same frequency at the same time. To make
 that easier, I'm **proposing a frequency plan for
 [Modem Multiplexer]({{ '/software/modem-multiplexer' | relative_url }}) testing** on
