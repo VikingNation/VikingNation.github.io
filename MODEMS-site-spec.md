@@ -121,9 +121,16 @@ Example: `https://k3jsj.net/modems/mercury/`
 
 - Short intro: what the tracker is, and the "Same plug ≠ same signal"
   explanation (host interface vs on-air waveform), condensed from the post.
+- **Summary tiles** under the intro, all computed from the collection:
+  modems tracked; how many can work a VARA station on air
+  (`talks_vara: true`, VARA itself not counted); how many have an
+  open-source licence (`card.licence` not containing "proprietary",
+  "closed" or "varies"); and the board's last update (latest
+  `last_updated`). Styles are `.modem-tile*` in
+  `assets/css/jekyll-theme-chirpy.scss`.
 - The **BIG BOARD table** is generated from the collection, with columns:
   # · Modem · By · Created · Licence · Band · On-air talks to · Host ·
-  Status. (The last-updated date appears only on each modem's page.)
+  Status. (Each modem's own last-updated date appears only on its page.)
   - The Modem name links to `/modems/<slug>/`.
   - "On-air talks to" is bold when `talks_vara: true`.
 - Note that the order isn't a ranking.

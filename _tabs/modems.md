@@ -9,6 +9,25 @@ title: Modems
 
 This page tracks ham radio soundcard modems: who makes them, what licence they use, how far along they are, and, most importantly, who they can actually talk to on the air. Each modem has its own page with its full details, a change log, and related posts.
 
+{% assign vara_on_air = modems | where: 'talks_vara', true | size %}
+{% assign open_count = 0 %}
+{% for m in modems %}
+  {% assign lic = m.card.licence | downcase %}
+  {% unless lic contains 'proprietary' or lic contains 'closed' or lic contains 'varies' %}
+    {% assign open_count = open_count | plus: 1 %}
+  {% endunless %}
+{% endfor %}
+{% assign latest = modems | sort: 'last_updated' | last %}
+
+<div class="modem-tiles">
+  <div class="modem-tile"><span class="modem-tile-value">{{ modems.size }}</span><span class="modem-tile-label">Modems tracked</span></div>
+  <div class="modem-tile"><span class="modem-tile-value">{{ vara_on_air }}</span><span class="modem-tile-label">Can work a VARA station on air (besides VARA)</span></div>
+  <div class="modem-tile"><span class="modem-tile-value">{{ open_count }} / {{ modems.size }}</span><span class="modem-tile-label">Open-source licence*</span></div>
+  <div class="modem-tile"><span class="modem-tile-value">{{ latest.last_updated | date: '%-d %b %Y' }}</span><span class="modem-tile-label">Board last updated</span></div>
+</div>
+
+<p class="modem-tiles-note">* Not counted: modems whose licence is proprietary, closed for now, or varies by implementation (ARDOP).</p>
+
 ## Same plug ≠ same signal
 
 - **Host interface** is how your software (Winlink Express, Pat, VarAC, Trimode) talks to the modem on your computer. VARA's is TCP ports **8300/8301**. Many new modems copy it, so your existing software works with them unchanged.
