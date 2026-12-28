@@ -4,10 +4,14 @@ title: Modem Multiplexer
 permalink: /software/modem-multiplexer
 ---
 
-> **Beta available:** [Modem Multiplexer v0.1.0-beta3](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta3) can be downloaded now
-> ([details below](#download)). Beta 3 adds the Aether HF modem, a modem catalog with a
-> compatibility list, and a proposed band plan for testing
-> ([what's new](#whats-new-in-beta-3)). The source code is on GitHub at
+{% include embed/youtube.html id='ubvcKMAmCV4' %}
+
+<a href="https://youtu.be/ubvcKMAmCV4" target="_blank" rel="noopener noreferrer">Watch on YouTube: Modem Multiplexer Release v0.1.0-beta4</a>
+
+> **Beta available:** [Modem Multiplexer v0.1.0-beta4](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta4) can be downloaded now
+> ([details below](#download)). Beta 4 adds ARDOP, phones and tablets, a window of its own,
+> the radio's frequency on the status page, and a notice when a new version is out
+> ([what's new](#whats-new-in-beta-4)). The source code is on GitHub at
 > [github.com/VikingNation/modem-multiplexer-public](https://github.com/VikingNation/modem-multiplexer-public).
 >
 > **DISCLAIMER:** The Modem Multiplexer is experimental software under active
@@ -18,8 +22,8 @@ permalink: /software/modem-multiplexer
 FM modems at once on one radio:
 [VARA]({{ '/modems/vara/' | relative_url }}) (HF or FM),
 [Mercury]({{ '/modems/mercury/' | relative_url }}),
-[Data2G]({{ '/modems/data2g/' | relative_url }}) and
-[Aether HF]({{ '/modems/aether-hf/' | relative_url }}). It works the way an RMS Trimode
+[Data2G]({{ '/modems/data2g/' | relative_url }}),
+[Aether HF]({{ '/modems/aether-hf/' | relative_url }}) and ARDOP. It works the way an RMS Trimode
 gateway does: every modem listens, whichever modem hears a call answers it, and your
 own calls, CQs and broadcasts go out on the modem you pick.
 
@@ -86,35 +90,39 @@ slot table.
 - **Pick your transmit modem** on the status page, for each callsign, while it runs.
 - **Several callsigns** on one PC, each with its own VarAC and its own modems.
 - **Setup wizard:** pick your callsign and modem programs. The wizard sets up the modems
-  in the catalog (VARA HF, VARA FM, Mercury, Data2G and Aether): it chooses free ports and
-  writes them into each modem's own settings files (VARA.ini, mercury.ini, a Data2G
-  settings file for each callsign, and Aether's station.toml), backing up every file
-  first. The wizard page for Aether hasn't yet been tried by hand, and a modem you add to
-  the catalog yourself is set up only as well as its catalog entry describes its settings
-  file, so check the modem's settings before you go on the air.
+  in the catalog (VARA HF, VARA FM, Mercury, Data2G, Aether and ARDOP): it chooses free
+  ports and writes them into each modem's own settings files, backing up every file first.
+  A modem you add to the catalog yourself is set up only as well as its catalog entry
+  describes its settings file, so check the modem's settings before you go on the air.
+- **Phones and tablets:** pair one with a QR code to watch the station, change the
+  transmit modem and force a disconnect, over your home network or Tailscale.
 - **Modem catalog and compatibility list:** the **Modems** page lists the modems the
-  multiplexer knows, and which have been tested with VarAC, SafecomLink, Winlink Express,
-  RMS Trimode, BPQ32 and QtTermTCP. **Check for updates** downloads newer lists; the
-  multiplexer never goes online by itself.
+  multiplexer knows, and which of them I have tested with VarAC, SafecomLink, Winlink
+  Express, RMS Trimode, BPQ32 and QtTermTCP. Others have tested too; their feedback isn't
+  in the list yet. **Check for updates** downloads newer lists.
+- **New version notice:** once a day the multiplexer asks downloads.k3jsj.net whether there
+  is a new version. It never downloads or installs one by itself, and you can switch the
+  check off.
 - **Scan for modems** finds the catalog's modem programs on your PC and adds them to a
   callsign.
 - **Band plan page:** the [proposed band plan](#proposed-modem-multiplexer-frequency-plan)
   for testing on 40 m and 20 m, with a file to add to VarAC's or SafecomLink's frequency
   list.
-- **Status page** in your browser: each modem's link, signal report, speed, buffer and
-  PTT, a live event list, and buttons to force a disconnect, restart or shut down.
+- **Status page** in your browser or in a window of its own: each modem's link, signal
+  report, speed, buffer and PTT, the radio's frequency and mode, a live event list, and
+  buttons to force a disconnect, restart or shut down.
 - **Configuration page** to change settings without editing files. A **Set *modem*'s
   ports** button writes the ports (and, for Data2G and Aether, the callsign) into the
   modem's own settings file, after showing what will change and keeping a dated backup.
 - **Starts the modem programs** for you, if you want, and reports one that stops
-  (not Mercury yet: see the known limits).
+  (not Mercury: see the known limits).
 - **Traffic log** of everything VarAC, the multiplexer and the modems send each other,
   for reporting problems.
 
-![Modem Multiplexer status page]({{ site.baseurl }}/images/2026/modem-multiplexer/status-page.png)
+![Modem Multiplexer status page: N0CALL connected to N2CALL on VARA and transmitting, with Mercury, Data2G, ARDOP and Aether below]({{ site.baseurl }}/images/2026/modem-multiplexer/status-page-beta4.png)
 
-Figure 2 - The status page with two test stations on one PC, each with VARA and Data2G
-listening, and Data2G picked as the transmit modem.
+Figure 2 - The status page in beta 4, with example callsigns: in a QSO on VARA, with VARA
+picked as the transmit modem and Mercury, Data2G, ARDOP and Aether connected too.
 
 ---
 
@@ -136,24 +144,26 @@ fixes the differences that were found:
   interface". VarAC then starts without errors. The status page shows each modem's real
   version.
 - **VARA:** works as it is; its replies are passed on unchanged.
-- **Aether:** no fix-ups yet. Aether runs as a modem with VARA's interface, and its
-  replies are passed to VarAC unchanged. In the December 2026 bench tests, with every
-  fix-up off, Aether sent everything queued before it disconnected, so unlike Mercury it
-  needs no disconnect hold. The
-  problems the tests did find are listed under [Known limits](#known-limits) and have been
-  reported to Aether's developer. Because Aether doesn't get the version fix-up, VarAC
-  logs "Failed to read VARA version" with it; this is harmless.
+- **Aether:** runs as a modem with VARA's interface. The multiplexer passes VarAC's
+  broadcasts to it through its KISS port. In the December 2026 bench tests Aether sent
+  everything queued before it disconnected, so unlike Mercury it needs no disconnect hold.
+- **ARDOP** (ARDOP_Win, installed with Winlink Express): has an interface of its own, so the
+  multiplexer translates between it and VarAC, Burst Mode included. ARDOP has nothing like
+  VarAC's CQs, beacons and broadcasts, so the multiplexer sends them in its own format.
+  Only stations running the Modem Multiplexer, beta 4 or later, with ARDOP see them.
 
 All of the Data2G fix-ups passed on the test bench in December 2026, with two VarAC
 stations on one PC.
 
 ### Known limits
 
-- **Aether (0.3.0-beta.18) has known issues with VarAC,** reported to its developer: after
-  a lost link, the answering station is told about 75 s late; a call cancelled after it
-  was answered leaves the other station connected for about 2 minutes; a long broadcast
-  goes out in one transmission of over 25 s, which VarAC cuts short on a real radio.
-  Aether with VarAC is listed as **Works, with known issues**.
+- **ARDOP can take a VARA signal for a call,** and a VARA broadcast arriving just then can
+  be lost. Send it again. ARDOP isn't tested yet with weak signals or with ardopcf.
+- **If you also use ARDOP in Winlink Express,** give the multiplexer its own copy of
+  `ARDOP_Win.exe`.
+- **Aether** (seen with 0.3.0-beta.18, not tried again since): after a lost link, the
+  answering station is told about 75 s late; a call cancelled after it was answered leaves
+  the other station connected for about 2 minutes.
 - **Close Aether before setting its ports** (in the wizard or on the configuration page).
   Aether saves its own settings when it closes, which would undo the change.
 - **Data2G's signal reports jump.** Data2G's readings depend on the kind of burst, not
@@ -162,9 +172,14 @@ stations on one PC.
   the next. This has been reported to the Data2G author.
 - **Data2G may send a beacon or broadcast late:** during a QSO, or while another
   station is transmitting, it holds it for up to a minute.
-- **Start Mercury with `Start-Mercury.bat`, not from the multiplexer.** The multiplexer
-  can't yet clear Mercury's saved sound devices before starting it, and on the test bench
-  that crashed Windows Audio. Data2G and VARA can be started by the multiplexer.
+- **Start Mercury from its own shortcut, not from the multiplexer.** On my test bench,
+  which uses VB-Audio loopback devices, Mercury started by the multiplexer crashed Windows
+  Audio.
+- **VB-Audio loopback devices** (Voicemeeter, VB-CABLE): install the latest version and turn
+  off Windows' audio enhancements for them. That resolved the Windows Audio crashes on my
+  test bench.
+- **After Restart multiplexer, VarAC may give up reconnecting.** Reconnect it, or restart
+  VarAC.
 - **Windows may warn** the first time the program starts. The download is signed with my
   GnuPG key, but not with a Windows code-signing certificate.
 
@@ -176,57 +191,61 @@ The full list is in section 10 of the user guide.
 
 - Windows 10 or 11.
 - VarAC.
-- At least one modem program: VARA HF or VARA FM, Mercury, Data2G, or Aether HF (0.3.0
-  or later).
-- Radio control through FLRIG, as VarAC normally uses.
+- At least one modem program: VARA HF or VARA FM, Mercury, Data2G, Aether HF (0.3.0 or
+  later) or ARDOP_Win.
+- Radio control as VarAC normally uses. To show the radio's frequency on the status page:
+  FLRIG or Hamlib.
 - All the modems on the same sound device for the radio.
 
 ---
 
 ## Download
 
-**Version 0.1.0-beta3** (December 2026) - [release notes](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta3)
+**Version 0.1.0-beta4** (December 2026) - [release notes](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta4)
 
-[modem-mux-0.1.0-beta3.zip](https://github.com/VikingNation/modem-multiplexer-public/releases/download/v0.1.0-beta3/modem-mux-0.1.0-beta3.zip) sha256:<code>87a15219e5fc267748969035198c3a7756ad964a2796cae28711f041a315afef</code>
+[modem-mux-0.1.0-beta4.zip](https://downloads.k3jsj.net/modem-multiplexer/modem-mux-0.1.0-beta4.zip) sha256:<code>fad7fe85fd4d5520a141163e787fea70db1f08015c52e8dcc749d77ff2290d33</code>
 
-[modem-mux-0.1.0-beta3.zip.sig](https://github.com/VikingNation/modem-multiplexer-public/releases/download/v0.1.0-beta3/modem-mux-0.1.0-beta3.zip.sig)
+[modem-mux-0.1.0-beta4.zip.sig](https://downloads.k3jsj.net/modem-multiplexer/modem-mux-0.1.0-beta4.zip.sig)
 
-Unzip it into a folder of its own and run `Start-Mux.bat`: the setup wizard opens in your
-browser. The PDF user guide is in the zip.
+Unzip it into a folder of its own and run `Start-Mux-GUI.bat` (a window of its own) or
+`Start-Mux-WebUI.bat` (your web browser). The first time, the setup wizard opens. The PDF
+user guide is in the zip.
 
-### What's new in beta 3
+### What's new in beta 4
 
-- **Aether HF support.** Aether 0.3.0 runs a second callsign as a second *radio*, with its
-  own settings file (`%APPDATA%\aether-hf\radios\<n>\station.toml`). Each modem now has
-  its own **Settings file**, so a second callsign can use Aether's second radio. A
-  settings file holding another callsign of your configuration is never changed.
-- **Modem catalog and compatibility list** on the new **Modems** page, with **Check for
-  updates**. You can add or edit modems yourself, and an update never overwrites your
-  changes.
-- **The setup wizard sets up any modem in the catalog,** Aether included. For Aether it
-  picks a radio no other callsign is using, and lets you pick another.
-- **Set *modem*'s ports** on the configuration page writes the ports into the modem's own
-  settings file. It shows what would change first, keeps a dated backup, and won't change
-  the file while the modem is running.
-- **Scan for modems** finds the catalog's modem programs on this PC.
-- **Band plan page (a proposal):** one wide slot (W1, up to 2800 Hz) and three 500 Hz
-  slots (-1, CF, +1) on 40 m and 20 m. See the
-  [updated band plan]({% post_url 2026-12-20-modem-multiplexer-band-plan-update %}).
-- The status page says "Closed for business" after a shutdown.
+- **ARDOP support** (ARDOP_Win): calls, chat, files, VMail, CQs, beacons, broadcasts and
+  Pathfinder with VarAC, including Burst Mode. Only stations running beta 4 or later with
+  ARDOP see its CQs, beacons and broadcasts.
+- **Phones and tablets.** Pair one by scanning a QR code. Nothing is opened to your home
+  network until you add a device, and Tailscale is off until you switch it on. A device
+  that isn't paired sees only the pairing page.
+- **Two launchers** replace `Start-Mux.bat`. `Start-Mux-GUI.bat` opens the pages in a window
+  of their own; closing it also shuts down the multiplexer and its modem programs.
+  `Start-Mux-WebUI.bat` uses your web browser.
+- **Radio frequency and mode on the status page,** read from FLRIG or Hamlib.
+- **Color schemes,** including a red one for night.
+- **A notice when a new version is out,** and **Check for updates** at the top of the
+  **About** page.
+- **The setup wizard** sets up ARDOP, asks whether Aether is on HF or FM, and sets the
+  version answer VarAC expects, so new configurations no longer log "Failed to read VARA
+  version".
+- **Compatibility list:** I have validated every modem with VarAC and SafecomLink, and
+  VARA HF and VARA FM with Winlink Express too.
 
-All 194 automated tests pass. On the test bench, Aether to Aether through the multiplexer,
-behind two VarACs, passed QSOs, file transfers, VMail, broadcasts, ping and Pathfinder,
-all byte-exact.
+All 367 automated tests pass. The radio display was tested with simulated FLRIG and Hamlib
+servers, not a real radio.
 
-**Upgrading from beta 2:**
+**Upgrading from beta 3:**
 
-- Unzip into the beta 2 folder, replacing its files. Your `mux.toml` and the modems'
-  settings files are not in the zip and are left as they are.
-- Data2G's ports now go in its per-callsign settings file, not in its Arguments. If your
-  Data2G still has `--command-port` and `--kiss-port` in Arguments, press **Set Data2G's
-  ports** on the configuration page, which moves them into the file, then **Save**.
+- Shut the multiplexer down, then unzip into the beta 3 folder, replacing its files. Your
+  `mux.toml` and the modems' settings files are not in the zip and are left as they are.
+- The new launchers use `%APPDATA%\modem-mux\mux.toml`. If your `mux.toml` is beside the
+  program, move it there.
+- Beta 3's own **Check for updates** can't read the new modem catalog. Update the program
+  first.
 
 Earlier betas are still available from their release pages:
+[beta 3](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta3),
 [beta 2](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta2)
 and [beta 1](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta1).
 
@@ -234,17 +253,22 @@ and [beta 1](https://github.com/VikingNation/modem-multiplexer-public/releases/t
 
 ### Verify the download
 
-The zip, and `modem-mux.exe` inside it (with `modem-mux.exe.asc`), are signed with
+The zip, and the two programs inside it (`modem-mux.exe` and `mux-companion.exe`, each with
+an `.asc` file), are signed with
 [my GnuPG public key](https://keyserver.ubuntu.com/pks/lookup?search=K3JSJ%40arrl.net&fingerprint=on&op=index),
-fingerprint `821A C544 6D1B 881F 285D 2FF6 A651 48C1 5EA5 530E`. With GnuPG
+fingerprint `821A C544 6D1B 881F 285D 2FF6 A651 48C1 5EA5 530E`. The key's expiry date was
+extended in December 2026, so fetch it again if you already have it. With GnuPG
 ([Gpg4win](https://gpg4win.org) on Windows):
 
 ```
 gpg --keyserver keyserver.ubuntu.com --recv-keys 821AC5446D1B881F285D2FF6A65148C15EA5530E
-gpg --verify modem-mux-0.1.0-beta3.zip.sig modem-mux-0.1.0-beta3.zip
 ```
 
-In PowerShell, `Get-FileHash modem-mux-0.1.0-beta3.zip` shows the SHA-256 to compare with
+```
+gpg --verify modem-mux-0.1.0-beta4.zip.sig modem-mux-0.1.0-beta4.zip
+```
+
+In PowerShell, `Get-FileHash modem-mux-0.1.0-beta4.zip` shows the SHA-256 to compare with
 the one above.
 
 ### Source code and problem reports
@@ -274,8 +298,8 @@ The Modem Multiplexer is open source, released under the **MIT License**.
 Copyright (c) 2026 Jason Johnson (K3JSJ). The download includes the `LICENSE`,
 `THIRD-PARTY-NOTICES.txt`, `DISCLAIMER.txt` and a PDF user guide.
 
-VarAC, VARA, Mercury, Data2G and Aether are separate programs by their own authors, with their
-own licenses. The Modem Multiplexer is not affiliated with or endorsed by any of them.
+VarAC, VARA, Mercury, Data2G, Aether and ARDOP are separate programs by their own authors,
+with their own licenses. The Modem Multiplexer is not affiliated with or endorsed by any of them.
 
 This software was created with the help of [Claude Code](https://claude.com/claude-code),
 an AI coding assistant from Anthropic.
