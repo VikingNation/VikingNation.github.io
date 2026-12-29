@@ -10,6 +10,11 @@ image:
   alt: "\"Modem Mux - WINLINK ARDOP Burst\" title card: the Modem Multiplexer logo, a green check mark, and the presenter pointing at the title."
 ---
 
+> **Setting up Winlink Express on ARDOP?** Setting the **Winlink Express port** on the
+> configuration page doesn't work in beta 5. Please
+> [see the workaround below](#reported-bugs-and-workarounds).
+{: .prompt-warning }
+
 **Modem Multiplexer v0.1.0-beta5** is out. **Winlink Express** can now use the ARDOP behind
 the multiplexer, in turn with VarAC.
 
@@ -39,6 +44,26 @@ the multiplexer, in turn with VarAC.
 ![Modem Multiplexer beta 5 Modems page: the compatibility table of six modems and six client programs]({{ site.baseurl }}/images/2026/modem-multiplexer/modems-page-beta5.png)
 
 Figure 1 - The compatibility list in beta 5.
+
+## Reported bugs and workarounds
+
+There is a bug in the user interface for setting the Winlink Express port for the ARDOP modem. This will be fixed in release v0.1.0-beta6. For now, you can enable this feature manually to get it working.
+
+1. Close the Modem Multiplexer.
+2. Open the file in Notepad:
+
+   ```text
+   notepad "%APPDATA%\modem-mux\mux.toml"
+   ```
+
+3. Find the ARDOP part. Add only the `host_port` line and leave the others as they are:
+
+   <pre><code>name = "ARDOP"
+   type = "ardop"
+   cmd_port = [Your port here ... do not change]
+   host_port = 8200</code></pre>
+
+4. Save the file, close any ARDOP session in Winlink Express, and press **Restart multiplexer**.
 
 ## Tested
 
