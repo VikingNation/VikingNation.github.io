@@ -16,6 +16,8 @@ the multiplexer, in turn with VarAC.
 [release notes](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta5),
 [source code](https://github.com/VikingNation/modem-multiplexer-public))
 
+{% include embed/youtube.html id='AgM4YDsubzQ' %}
+
 ## What's new
 
 - **Winlink Express on ARDOP.** On the configuration page, set the ARDOP modem's **Winlink
