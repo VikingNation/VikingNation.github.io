@@ -76,6 +76,12 @@ kramdown:
   syntax_highlighter: rouge
   syntax_highlighter_opts:
     css_class: "highlight"
+    # Chirpy needs line_numbers on blocks, or code blocks lose their line breaks
+    span:
+      line_numbers: false
+    block:
+      line_numbers: true
+      start_line: 1
 
 sass:
   style: compressed
