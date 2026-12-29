@@ -8,10 +8,10 @@ permalink: /software/modem-multiplexer
 
 <a href="https://youtu.be/ubvcKMAmCV4" target="_blank" rel="noopener noreferrer">Watch on YouTube: Modem Multiplexer Release v0.1.0-beta4</a>
 
-> **Beta available:** [Modem Multiplexer v0.1.0-beta4](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta4) can be downloaded now
-> ([details below](#download)). Beta 4 adds ARDOP, phones and tablets, a window of its own,
-> the radio's frequency on the status page, and a notice when a new version is out
-> ([what's new](#whats-new-in-beta-4)). The source code is on GitHub at
+> **Beta available:** [Modem Multiplexer v0.1.0-beta5](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta5) can be downloaded now
+> ([details below](#download)). Beta 5 lets Winlink Express use the multiplexer's ARDOP, in
+> turn with VarAC, and the user guide shows how to share one radio between FLRIG and Winlink
+> Express ([what's new](#whats-new-in-beta-5)). The source code is on GitHub at
 > [github.com/VikingNation/modem-multiplexer-public](https://github.com/VikingNation/modem-multiplexer-public).
 >
 > **DISCLAIMER:** The Modem Multiplexer is experimental software under active
@@ -88,6 +88,8 @@ slot table.
 - **Trimode listening:** all your modems listen at the same time; the one that hears a
   call answers it.
 - **Pick your transmit modem** on the status page, for each callsign, while it runs.
+- **Winlink Express on ARDOP:** Winlink Express can use the ARDOP behind the multiplexer, in
+  turn with VarAC (beta 5 or later).
 - **Several callsigns** on one PC, each with its own VarAC and its own modems.
 - **Setup wizard:** pick your callsign and modem programs. The wizard sets up the modems
   in the catalog (VARA HF, VARA FM, Mercury, Data2G, Aether and ARDOP): it chooses free
@@ -157,10 +159,13 @@ stations on one PC.
 
 ### Known limits
 
+- **Winlink Express on ARDOP** isn't tested yet with incoming calls, or with VarAC connected
+  at the same time. While its ARDOP session is open, VarAC can't call and no other modem
+  answers calls.
 - **ARDOP can take a VARA signal for a call,** and a VARA broadcast arriving just then can
   be lost. Send it again. ARDOP isn't tested yet with weak signals or with ardopcf.
 - **If you also use ARDOP in Winlink Express,** give the multiplexer its own copy of
-  `ARDOP_Win.exe`.
+  `ARDOP_Win.exe`, on another port such as 18900.
 - **Aether** (seen with 0.3.0-beta.18, not tried again since): after a lost link, the
   answering station is told about 75 s late; a call cancelled after it was answered leaves
   the other station connected for about 2 minutes.
@@ -201,50 +206,40 @@ The full list is in section 10 of the user guide.
 
 ## Download
 
-**Version 0.1.0-beta4** (December 2026) - [release notes](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta4)
+**Version 0.1.0-beta5** (December 2026) - [release notes](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta5)
 
-[modem-mux-0.1.0-beta4.zip](https://downloads.k3jsj.net/modem-multiplexer/modem-mux-0.1.0-beta4.zip) sha256:<code>fad7fe85fd4d5520a141163e787fea70db1f08015c52e8dcc749d77ff2290d33</code>
+[modem-mux-0.1.0-beta5.zip](https://downloads.k3jsj.net/modem-multiplexer/modem-mux-0.1.0-beta5.zip) sha256:<code>7970bd8e9ddd9691a7b47ef21c8483416bb5db545b0cdc11ae0269ee1d024127</code>
 
-[modem-mux-0.1.0-beta4.zip.sig](https://downloads.k3jsj.net/modem-multiplexer/modem-mux-0.1.0-beta4.zip.sig)
+[modem-mux-0.1.0-beta5.zip.sig](https://downloads.k3jsj.net/modem-multiplexer/modem-mux-0.1.0-beta5.zip.sig)
 
 Unzip it into a folder of its own and run `Start-Mux-GUI.bat` (a window of its own) or
 `Start-Mux-WebUI.bat` (your web browser). The first time, the setup wizard opens. The PDF
 user guide is in the zip.
 
-### What's new in beta 4
+### What's new in beta 5
 
-- **ARDOP support** (ARDOP_Win): calls, chat, files, VMail, CQs, beacons, broadcasts and
-  Pathfinder with VarAC, including Burst Mode. Only stations running beta 4 or later with
-  ARDOP see its CQs, beacons and broadcasts.
-- **Phones and tablets.** Pair one by scanning a QR code. Nothing is opened to your home
-  network until you add a device, and Tailscale is off until you switch it on. A device
-  that isn't paired sees only the pairing page.
-- **Two launchers** replace `Start-Mux.bat`. `Start-Mux-GUI.bat` opens the pages in a window
-  of their own; closing it also shuts down the multiplexer and its modem programs.
-  `Start-Mux-WebUI.bat` uses your web browser.
-- **Radio frequency and mode on the status page,** read from FLRIG or Hamlib.
-- **Color schemes,** including a red one for night.
-- **A notice when a new version is out,** and **Check for updates** at the top of the
-  **About** page.
-- **The setup wizard** sets up ARDOP, asks whether Aether is on HF or FM, and sets the
-  version answer VarAC expects, so new configurations no longer log "Failed to read VARA
-  version".
-- **Compatibility list:** I have validated every modem with VarAC and SafecomLink, and
-  VARA HF and VARA FM with Winlink Express too.
+- **Winlink Express on the multiplexer's ARDOP,** in turn with VarAC. On the configuration
+  page, set the ARDOP modem's **Winlink Express port** to 8200. Winlink Express keeps its
+  usual settings. Section 3 of the user guide has the details.
+- **Status page:** a **WINLINK (ARDOP)** line, and Winlink Express's calls shown like VarAC's.
+- **Read every (s)** on the configuration page sets how often the radio's frequency is read
+  from FLRIG or Hamlib.
+- **User guide, new section 4.4:** how to share one radio between FLRIG and Winlink Express,
+  with pictures.
+- **Compatibility list:** I have now validated ARDOP with Winlink Express, and VARA HF and
+  ARDOP with QtTermTCP.
+- **The program's window** shows its log in color in Windows 10's older console.
 
-All 367 automated tests pass. The radio display was tested with simulated FLRIG and Hamlib
-servers, not a real radio.
+All 381 automated tests pass. Two Winlink Express sessions on the air through the
+multiplexer's ARDOP, in Burst Mode at 2400 Hz, both ended normally.
 
-**Upgrading from beta 3:**
-
-- Shut the multiplexer down, then unzip into the beta 3 folder, replacing its files. Your
-  `mux.toml` and the modems' settings files are not in the zip and are left as they are.
-- The new launchers use `%APPDATA%\modem-mux\mux.toml`. If your `mux.toml` is beside the
-  program, move it there.
-- Beta 3's own **Check for updates** can't read the new modem catalog. Update the program
-  first.
+**Upgrading:** shut the multiplexer down, then unzip into your present folder, replacing its
+files. Your `mux.toml` and the modems' settings files are not in the zip and are left as they
+are. **From beta 3 or earlier,** also move a `mux.toml` that is beside the program to
+`%APPDATA%\modem-mux\mux.toml`, where the new launchers look for it.
 
 Earlier betas are still available from their release pages:
+[beta 4](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta4),
 [beta 3](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta3),
 [beta 2](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta2)
 and [beta 1](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta1).
@@ -265,10 +260,10 @@ gpg --keyserver keyserver.ubuntu.com --recv-keys 821AC5446D1B881F285D2FF6A65148C
 ```
 
 ```
-gpg --verify modem-mux-0.1.0-beta4.zip.sig modem-mux-0.1.0-beta4.zip
+gpg --verify modem-mux-0.1.0-beta5.zip.sig modem-mux-0.1.0-beta5.zip
 ```
 
-In PowerShell, `Get-FileHash modem-mux-0.1.0-beta4.zip` shows the SHA-256 to compare with
+In PowerShell, `Get-FileHash modem-mux-0.1.0-beta5.zip` shows the SHA-256 to compare with
 the one above.
 
 ### Source code and problem reports
