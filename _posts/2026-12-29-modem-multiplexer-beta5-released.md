@@ -5,6 +5,9 @@ date: 2026-12-29
 categories: [software]
 tags: [software, varac, winlink, ardop, modems, modem-multiplexer]
 description: "Beta 5 of the Modem Multiplexer lets Winlink Express use the multiplexer's ARDOP, in turn with VarAC, and the user guide shows how to share one radio between FLRIG and Winlink Express."
+image:
+  path: /images/2026/modem-multiplexer/modem-mux-beta5-card.jpg
+  alt: "\"Modem Mux - WINLINK ARDOP Burst\" title card: the Modem Multiplexer logo, a green check mark, and the presenter pointing at the title."
 ---
 
 **Modem Multiplexer v0.1.0-beta5** is out. **Winlink Express** can now use the ARDOP behind

@@ -8,6 +8,10 @@ permalink: /software/modem-multiplexer
 
 <a href="https://youtu.be/ubvcKMAmCV4" target="_blank" rel="noopener noreferrer">Watch on YouTube: Modem Multiplexer Release v0.1.0-beta4</a>
 
+{% include embed/youtube.html id='AgM4YDsubzQ' %}
+
+<a href="https://youtu.be/AgM4YDsubzQ" target="_blank" rel="noopener noreferrer">Watch on YouTube: Modem Multiplexer v0.1.0-beta5 adds Winlink ARDOP Burst Mode support</a>
+
 > **Beta available:** [Modem Multiplexer v0.1.0-beta5](https://github.com/VikingNation/modem-multiplexer-public/releases/tag/v0.1.0-beta5) can be downloaded now
 > ([details below](#download)). Beta 5 lets Winlink Express use the multiplexer's ARDOP, in
 > turn with VarAC, and the user guide shows how to share one radio between FLRIG and Winlink
