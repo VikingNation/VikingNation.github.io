@@ -10,11 +10,11 @@ N3FJP Proxy is a free Windows application that bridges **N3FJP Amateur Contact L
 
 ## Download
 
-Release Date: July 14, 2026
+Release Date: December 29, 2026
 
- <a href="https://downloads.k3jsj.net/n3fjp-proxy/n3fjp-proxy-1.0.1-64bit.zip">n3fjp-proxy-1.0.1-64bit.zip</a> (SHA256SUM: <code>3e58dc56d1b7da5f66c170432448094d007fd85e9864cbe33261d860471dfe67</code>)
+ <a href="https://downloads.k3jsj.net/n3fjp-proxy/n3fjp-proxy-1.0.1.2-64bit.zip">n3fjp-proxy-1.0.1.2-64bit.zip</a> (SHA256SUM: <code>9e79d218ed0f5a9ce70d0987346856ebb0d89da8d661a106262fdf2eeb3dfd84</code>)
 
- <a href="https://downloads.k3jsj.net/n3fjp-proxy/n3fjp-proxy-1.0.1-64bit.zip.sig">n3fjp-proxy-1.0.1-64bit.zip.sig</a>  (Digital Signature)
+ <a href="https://downloads.k3jsj.net/n3fjp-proxy/n3fjp-proxy-1.0.1.2-64bit.zip.sig">n3fjp-proxy-1.0.1.2-64bit.zip.sig</a>  (Digital Signature)
 
 It is recommended to verify the sha256sum of the ZIP file. The author has also signed the zip file using his PGP key (K3JSJ@ARRLNET).
 
@@ -54,7 +54,16 @@ N3FJP Proxy sits between N3FJP Amateur Contact Log and FLRIG, translating the N3
 - Saves window position across monitors and sessions
 - Detailed log viewer with filter and export
 
-** Updates 1.0.1 **
+**Updates 1.0.1.2**
+
+- FLRIG now stays open on exit while other Launcher apps, such as WSJT-X, are still running, preventing lost CAT control errors
+- Apps are asked to close normally before being forced to close
+- Fewer FLRIG power requests, using a short-lived cache of TX power
+- Log clean-up at startup keeps the last 14 days
+- Smaller download
+
+**Updates 1.0.1**
+
 - TX Power now updates live in N3FJP's QSO entry screen (previously never worked - required a new connection into N3FJP's own API)
 - Detect Settings - one-click auto-detect of IP/Port and installed apps, with guided setup
 - App Launcher - auto-start/stop FLRIG, N3FJP, WSJT-X, Fldigi, VarAC, and FreeDV alongside the proxy
