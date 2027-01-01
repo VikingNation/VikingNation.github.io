@@ -4,6 +4,10 @@ title: Modem Multiplexer
 permalink: /software/modem-multiplexer
 ---
 
+{% include embed/youtube.html id='zATDASx5Sgc' %}
+
+<a href="https://youtu.be/zATDASx5Sgc" target="_blank" rel="noopener noreferrer">Watch on YouTube: Modem Multiplexer beta 6 First Look</a> (beta 6 is not released yet)
+
 {% include embed/youtube.html id='ubvcKMAmCV4' %}
 
 <a href="https://youtu.be/ubvcKMAmCV4" target="_blank" rel="noopener noreferrer">Watch on YouTube: Modem Multiplexer Release v0.1.0-beta4</a>

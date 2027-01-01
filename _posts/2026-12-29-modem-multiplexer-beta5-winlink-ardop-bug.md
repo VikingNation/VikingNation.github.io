@@ -18,6 +18,12 @@ The workaround is to add one line to your `mux.toml` file and restart the multip
 
 👉 **[See the steps in the beta 5 release post]({% post_url 2026-12-29-modem-multiplexer-beta5-released %}#reported-bugs-and-workarounds)**
 
+## Video: how to enable Winlink ARDOP
+
+{% include embed/youtube.html id='xCg-nwZ4dj8' %}
+
+<a href="https://youtu.be/xCg-nwZ4dj8" target="_blank" rel="noopener noreferrer">Watch on YouTube: ModemMux Beta5 Bug - How to enable WINLINK ARDOP Burst Mode</a>
+
 ## Who needs this
 
 - **You use Winlink Express on ARDOP through the multiplexer:** follow the workaround.
