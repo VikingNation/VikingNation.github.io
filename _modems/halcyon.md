@@ -1,12 +1,12 @@
 ---
 title: "Halcyon"
-number: 9
+number: 12
 team: "josevega2004-gif"
 description: "An independent open HF modem with no code from any other modem. OFDM + LDPC with per-frame adaptive coding in a 2.75 kHz channel."
 card:
   band: "HF"
   licence: "GPL-3.0+"
-  status: "Pre-on-air"
+  status: "Development · not yet on the air"
   platform: "C++17 · Python console"
 board:
   by: "josevega2004-gif"
@@ -14,7 +14,7 @@ board:
   band: "HF"
   on_air: "Halcyon only"
   host: "8300/8301"
-  status: "Pre-on-air"
+  status: "Development"
 talks_vara: false
 created: "2026-11-04"
 created_source: "No GitHub releases or tags. First commit: josevega2004-gif/Halcyon-modem, 2026-11-04."

@@ -1,26 +1,30 @@
 ---
 title: "MODEM73"
-number: 11
+number: 14
 team: "RFnexus"
 description: "An open software modem for any radio with 2,400 Hz of bandwidth. It decodes three families at once: OFDM for speed, ROBUST for fading HF and MFSK for weak signals."
 card:
-  band: "HF / VHF / UHF"
+  band: "HF / VHF (FM) / UHF (FM)"
   licence: "Unlicense (public domain)"
-  status: "Shipping · v2.5.0"
+  status: "Pre-production · v2.5.0"
   platform: "Linux · Win · Mac · Pi · Android"
 board:
   by: "RFnexus"
   licence: "Unlicense"
-  band: "HF / VHF / UHF"
+  band: "HF / VHF (FM) / UHF (FM)"
   on_air: "MODEM73 only"
   host: "KISS"
-  status: "Shipping · v2.5.0"
+  status: "Pre-production"
 talks_vara: false
 created: "2026-05-06"
 created_source: "First GitHub release: v1.0.0-dev, RFnexus/modem73, 2026-05-06. Repo created 2026-01-03."
 source:
   - name: "RFnexus/modem73"
     url: "https://github.com/RFnexus/modem73"
+  - name: "RFnexus/modem73-win (Windows)"
+    url: "https://github.com/RFnexus/modem73-win"
+  - name: "RFnexus/modem73-android (Android)"
+    url: "https://github.com/RFnexus/modem73-android"
 logo:
   path: "/images/2026/ham-modem-big-board/modem73-logo.png"
   alt: "MODEM73 logo"
@@ -30,8 +34,10 @@ tag: "modem73"
 links:
   - name: "modem73.app"
     url: "https://modem73.app"
-last_updated: 2026-12-18
+last_updated: 2027-01-01
 changelog:
+  - date: 2027-01-01
+    note: "Added links to the Windows and Android ports (Android 2.0.1, 6 Dec 2026). v2.5.0 is still the current release."
   - date: 2026-12-18
     note: "Status updated to v2.5.0 (released 2 Nov 2026; the card had v2.4.2). Licence shown as the Unlicense."
   - date: 2026-12-05

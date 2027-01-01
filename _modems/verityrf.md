@@ -1,20 +1,20 @@
 ---
 title: "VerityRF"
-number: 6
+number: 9
 team: "Independent project"
 description: "An open soundcard modem that implements VARA HF and FM on the air, plus **verityrf-observer**, which decodes other stations' VARA sessions."
 card:
-  band: "HF / FM"
+  band: "HF / VHF (FM) / UHF (FM)"
   licence: "GPL-3.0+"
-  status: "New · Sim-tested"
+  status: "Development · simulator tested"
   platform: "Linux · Win · Android"
 board:
   by: "Independent"
   licence: "GPL-3.0+"
-  band: "HF / FM"
+  band: "HF / VHF (FM) / UHF (FM)"
   on_air: "VARA"
   host: "8300/8301 + KISS"
-  status: "Sim-tested"
+  status: "Development"
 talks_vara: true
 created: "2026-11-04"
 created_from_domain: true

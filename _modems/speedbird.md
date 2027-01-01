@@ -1,20 +1,20 @@
 ---
 title: "SBP · SPEEDBIRD"
-number: 10
+number: 13
 team: "Speedbird Foundation"
 description: "One Python stack, many waveforms. SBP is its own modem and spec, and the same framework runs other protocols as modes."
 card:
-  band: "HF / VHF / UHF"
+  band: "HF / VHF (FM) / UHF (FM)"
   licence: "MIT"
-  status: "Alpha · On air"
+  status: "Development · alpha, on the air"
   platform: "Linux · Win · Mac · Pi"
 board:
   by: "Speedbird Fdn."
   licence: "MIT"
-  band: "HF / VHF / UHF"
+  band: "HF / VHF (FM) / UHF (FM)"
   on_air: "VARA HF + SBP"
   host: "Own TNC port"
-  status: "Alpha · On air"
+  status: "Development"
 talks_vara: true
 created: "2026-11-16"
 created_from_source: true

@@ -1,20 +1,20 @@
 ---
 title: "VardeFM"
-number: 8
+number: 11
 team: "NotePID · LB1DK"
 description: "An open VARA FM alternative for VHF/UHF. Same host plug, its own waveform, built for VardeFM-to-VardeFM links."
 card:
-  band: "FM VHF/UHF"
+  band: "VHF (FM) / UHF (FM)"
   licence: "MIT OR Apache-2.0"
-  status: "0.3.3 · 6 Dec 2026"
+  status: "Development · 0.3.3 (6 Dec 2026), bench tested"
   platform: "Host-driven"
 board:
   by: "LB1DK"
   licence: "MIT / Apache-2.0"
-  band: "FM"
+  band: "VHF (FM) / UHF (FM)"
   on_air: "VardeFM only"
   host: "8300/8301"
-  status: "0.3.3 shipped"
+  status: "Development"
 talks_vara: false
 created: "2026-10-17"
 created_source: "First GitHub release: v0.1.0, notepid/vardeFM, 2026-10-17."

@@ -13,7 +13,7 @@ layout: default
 {% assign source_post = site.posts | where: 'slug', 'ham-modem-big-board-part2-modems' | first %}
 
 <article class="px-1 modem-card">
-  <h1 class="dynamic-title">#{{ num }} {{ page.title }} · {{ page.card.band }}</h1>
+  <h1 class="dynamic-title">{% unless page.other_type %}#{{ num }} {% endunless %}{{ page.title }} · {{ page.card.band }}</h1>
 
   <div class="content">
     {% if page.logo %}

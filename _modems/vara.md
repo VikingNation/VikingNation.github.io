@@ -4,17 +4,17 @@ number: 1
 team: "José Nieto Ros · EA5HVK"
 description: "The incumbent soundcard modem for Winlink and VarAC. OFDM, highly adaptive, and the reason most RMS gateways look the way they do today."
 card:
-  band: "HF / FM / SAT"
+  band: "HF / VHF (FM) / UHF (FM) / SAT"
   licence: "Proprietary"
-  status: "Incumbent"
+  status: "Production"
   platform: "Windows"
 board:
   by: "EA5HVK"
   licence: "Proprietary"
-  band: "HF / FM / SAT"
+  band: "HF / VHF (FM) / UHF (FM) / SAT"
   on_air: "VARA only"
   host: "8300/8301"
-  status: "Incumbent"
+  status: "Production"
 talks_vara: false
 created: "2017-09-03"
 created_source: "EA5HVK blog post announcing VARA HF Modem (rosmodem.wordpress.com/2017/09/03/vara-hf-modem/)"
@@ -22,18 +22,22 @@ source: []
 source_note: "Closed source (proprietary). No public source code."
 tag: "vara"
 links:
+  - name: "EA5HVK VARA page"
+    url: "https://rosmodem.wordpress.com/"
   - name: "varamodem.com"
     url: "https://varamodem.com"
-  - name: "Winlink downloads"
-    url: "https://downloads.winlink.org"
-last_updated: 2026-12-05
+  - name: "VARA downloads (Winlink)"
+    url: "https://downloads.winlink.org/VARA%20Products/"
+last_updated: 2027-01-01
 changelog:
+  - date: 2027-01-01
+    note: "Versions checked: HF 4.9.3 and FM 4.4.3 are still current, and SAT 4.4.5 added. Added a link to the EA5HVK VARA page and a direct link to the VARA downloads."
   - date: 2026-12-05
     note: "Added from BIG BOARD Part 2."
 ---
 
 - **On-air:** VARA only. Interfaces like SignaLink and DigiRig are just audio + PTT; VARA itself is the modem.
-- **Host:** 8300/8301, the original. Current versions as of 30 Nov: HF 4.9.3, FM 4.4.3.
+- **Host:** 8300/8301, the original. Current versions as of 1 Jan 2027: HF 4.9.3, FM 4.4.3, SAT 4.4.5.
 - **Strength:** Largest installed base. VARA is offered by the majority of Winlink RMS stations (1,072 of 1,588).
 - **Watch-out:** **The January 2027 break (and revert).** VARA 4.9.1 won't connect to pre-4.9.1 versions on or after 1 Jan 2027 (clock-tested). Operators have been advised to upgrade to version 4.9.3, which restores compatibility with VARA 4.9.0. See [VARA: the 2027 break (and later reversal)](#vara-the-2027-break-and-later-reversal) below.
 
