@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "First look: Modem Multiplexer beta 6 - PSK Reporter and Activity Log"
-date: 2027-01-01 16:35:00 -0500
+date: 2026-12-31 11:39:02 -0500
 categories: [software]
 tags: [software, varac, winlink, modems, modem-multiplexer, pskreporter]
 description: "A first look at two new features of Modem Multiplexer beta 6: PSK Reporter support and Activity Log tracking."
