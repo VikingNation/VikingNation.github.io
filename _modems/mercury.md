@@ -6,7 +6,7 @@ description: "A fully open HF modem sponsored by ARDC. It uses FreeDV OFDM with 
 card:
   band: "HF"
   licence: "GPL-3.0"
-  status: "Production · v1.9.29"
+  status: "Pre-production · v1.9.29"
   platform: "Linux · Win · Mac · Pi · iOS"
 board:
   by: "Rhizomatica"
@@ -14,7 +14,7 @@ board:
   band: "HF"
   on_air: "Mercury only"
   host: "VARA-style"
-  status: "Production"
+  status: "Pre-production"
 talks_vara: false
 created: "2023-06-22"
 created_source: "First GitHub release: 0.1 (pre-release), Rhizomatica/mercury, 2023-06-22. Repo created 2022-12-07."
@@ -35,7 +35,7 @@ links:
 last_updated: 2027-01-01
 changelog:
   - date: 2027-01-01
-    note: "Updated for 1.9.29 (23 Dec 2026), which connects to 1.9.28 in both directions. Version table and upgrade notes updated."
+    note: "Status changed to Pre-production. Updated for 1.9.29 (23 Dec 2026), which connects to 1.9.28 in both directions. Version table and upgrade notes updated."
   - date: 2026-12-18
     note: "Updated for 1.9.27 and 1.9.28, which each break on-air compatibility: 1.9.27 refuses 1.9.26 and older, and 1.9.28 (the 2.0 connect handshake) refuses 1.9.21 to 1.9.27. Version table updated."
   - date: 2026-12-05
@@ -45,7 +45,7 @@ changelog:
 - **On-air:** Mercury only. Mercury is being tested as a Winlink RMS modem. K3JSJ is working on a proxy to provide interworking with VarAC.
 - **Host:** VARA-compatible TCP, so Winlink clients drive it unchanged. Bandwidths 500 / 2300 / 2750 Hz.
 - **Strength:** The established open path. About 31 bit/s to 3.9 kbit/s. 1.9.27 added a faster rung (PSK3): on air, a UUCP transfer took 0.64 of 1.9.26's time on the project's field link. 1.9.28 added Raspberry Pi GPIO PTT and an optional gateway beacon. 1.9.29 (23 Dec 2026) added payload compression (on by default), an optional station ID, a calling mode for gateways that scan, Linux AppImages and signed Windows builds. Mercury gateways can be found with RMS Radar and the Winlink service-code search.
-- **Watch-out:** K3JSJ has noticed that its TNC/KISS interface is not yet 100% VARA host-compatible with Winlink and VarAC. Mercury also refuses connections across version groups by design, but **1.9.29 works with 1.9.28**, so that step needs no coordinated upgrade. Both refuse 1.9.21 to 1.9.27, and 1.9.27 connects only to itself. Coming from 1.9.27 or older, upgrade every station you talk to at once, gateways first (see [Mercury: pin your version](#mercury-pin-your-version) below).
+- **Watch-out:** **A number of ham radio operators have reported Mercury modem does not work that well.** K3JSJ has noticed that its TNC/KISS interface is not yet 100% VARA host-compatible with Winlink and VarAC. Mercury also refuses connections across version groups by design, but **1.9.29 works with 1.9.28**, so that step needs no coordinated upgrade. Both refuse 1.9.21 to 1.9.27, and 1.9.27 connects only to itself. Coming from 1.9.27 or older, upgrade every station you talk to at once, gateways first (see [Mercury: pin your version](#mercury-pin-your-version) below).
 
 ## Mercury: pin your version
 

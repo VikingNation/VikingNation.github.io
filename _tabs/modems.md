@@ -38,7 +38,7 @@ So a modem can be "VARA-compatible" on the host side and still be unable to talk
 
 ## The MODEMS BIG BOARD
 
-The order of the modems in this list is not a ranking.
+There are no solid criteria for ranking modems yet. For now, the order is based on each modem's status, adoption and performance. Firmer criteria will come in the coming weeks.
 
 <table>
   <thead>
