@@ -6,7 +6,7 @@ description: "A dial-up softmodem written in Rust, with a sound card as the line
 card:
   band: "Phone line / sound card (not RF)"
   licence: "GPL-3.0-or-later"
-  status: "Production · v6.8.1"
+  status: "Pre-production · v6.8.1"
   platform: "Windows (Linux from source)"
 board:
   by: "Arclamp"
@@ -14,7 +14,7 @@ board:
   band: "Phone line"
   on_air: "Dial-up modems (Bell 103 to V.92)"
   host: "AT (V.250)"
-  status: "Production"
+  status: "Pre-production"
 talks_vara: false
 in_part2_post: false
 created: "2026-09-08"
@@ -29,7 +29,7 @@ links:
 last_updated: 2027-01-01
 changelog:
   - date: 2027-01-01
-    note: "Moved to the board's new \"Other types of modems\" section, because it isn't a ham radio modem. Status updated to v6.8.1 (29 Dec 2026). V.27 ter fax needs 6.8.0 or later at both ends."
+    note: "Status changed to Pre-production. Moved to the board's new \"Other types of modems\" section, because it isn't a ham radio modem. Status updated to v6.8.1 (29 Dec 2026). V.27 ter fax needs 6.8.0 or later at both ends."
   - date: 2026-12-18
     note: "Status updated to v6.7.0 (18 Dec 2026)."
   - date: 2026-12-11
